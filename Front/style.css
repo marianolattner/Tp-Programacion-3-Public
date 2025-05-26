@@ -1,0 +1,32 @@
+
+:root {
+  --brown-color: #050505;
+  --orange-color:#ea7320;
+  overflow: hidden; 
+
+  display: flex;
+  justify-content: center;
+}
+body{
+    background-color:var(--brown-color);
+}
+.prueba{
+    background: var(--orange-color);
+}
+.ball {
+  border-radius: 50%;
+  height: 10vh;
+  aspect-ratio: 1 / 1;
+  animation: 3s linear  0s infinite  ball-rise;
+}
+
+@keyframes ball-rise {
+  from {
+    transform: translateY(0);
+
+  }
+  to {
+    transform: translateY(110vh);
+    
+  }
+}
