@@ -2,6 +2,7 @@
 :root {
   --brown-color: #050505;
   --orange-color:#ea7320;
+  --gray-color:#3a3a3a;
   overflow: hidden; 
 
   display: flex;
@@ -19,6 +20,38 @@ body{
   aspect-ratio: 1 / 1;
   animation: 3s linear  0s infinite  ball-rise;
 }
+
+.contenedor{
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 500px;
+}
+
+.myForm{
+    text-align: center;
+    grid-row: 3;
+    z-index: 1;
+}
+
+.myForm .btnEnviar{
+    margin-top: 35px;
+    width: 100%;
+    height: 40px;
+    background:var(--orange-color);
+}
+
+.myForm .btnEnviar:hover{
+    color:white;
+    transform: scale(1.03);
+    box-shadow: 0 0 10px;
+    background: var(--gray-color);
+}
+
+
+.ball-principal{
+    z-index: -1;
+}
+
 
 @keyframes ball-rise {
   from {

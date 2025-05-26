@@ -1,7 +1,7 @@
 function traerBolas() {
 
     const contenedor = document.getElementById("ball-principal");
-    const position = [100,300,600,900,1200,1500,1800];
+    const position = [0,300,600,900,1200,1500,1800,2100];
     for (let i = 0; i < position.length ; i++) {
         contenedor.appendChild(createHtmlElement(position[i]));
     }
