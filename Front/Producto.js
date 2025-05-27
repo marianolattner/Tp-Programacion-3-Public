@@ -6,57 +6,72 @@ export class Producto {
     }
 
     createHtmlElement() {
-    const div = document.createElement('div');
-    div.className = 'tarjeta-producto';
+        const div = document.createElement('div');
+        div.className = 'tarjeta-producto';
 
-    const img = document.createElement('img');
-    img.src = this.imagen;
-    img.alt = `Imagen de ${this.titulo}`;
-    img.className = 'producto-img';
-    div.appendChild(img);
+        const img = document.createElement('img');
+        img.src = this.imagen;
+        img.alt = `Imagen de ${this.titulo}`;
+        img.className = 'producto-img';
+        div.appendChild(img);
 
-    const nombre = document.createElement('h4');
-    nombre.textContent = this.titulo;
-    div.appendChild(nombre);
+        const nombre = document.createElement('h4');
+        nombre.textContent = this.titulo;
+        div.appendChild(nombre);
 
-    const precio = document.createElement('p');
-    precio.textContent = `Precio: $${this.precio}`;
-    div.appendChild(precio);
+        const precio = document.createElement('p');
+        precio.className = 'precio-container';
 
-    // Contenedor del contador y botones
-    const contadorCont = document.createElement('div');
-    contadorCont.className = 'contador-container';
+        const coinImg = document.createElement('img');
+        coinImg.src = 'images/coins.png';
+        coinImg.alt = 'Moneda';
+        coinImg.className = 'icono-moneda';
 
-    const btnMinus = document.createElement('button');
-    btnMinus.textContent = '-';
-    btnMinus.className = 'btn-contador btn-minus';
+        const precioTexto = document.createElement('span');
+        precioTexto.textContent = `${this.precio}`;
 
-    const contador = document.createElement('span');
-    contador.textContent = '0';
-    contador.className = 'contador';
+        precio.appendChild(coinImg);
+        precio.appendChild(precioTexto);
+        div.appendChild(precio);
 
-    const btnPlus = document.createElement('button');
-    btnPlus.textContent = '+';
-    btnPlus.className = 'btn-contador btn-plus';
 
-    btnPlus.addEventListener('click', () => {
-        contador.textContent = String(parseInt(contador.textContent) + 1);
-    });
+        const contadorCont = document.createElement('div');
+        contadorCont.className = 'contador-container';
 
-    btnMinus.addEventListener('click', () => {
-        let current = parseInt(contador.textContent);
-        if (current > 0) {
-            contador.textContent = String(current - 1);
-        }
-    });
+        const btnMinus = document.createElement('button');
+        btnMinus.textContent = '-';
+        btnMinus.className = 'btn-contador btn-minus';
 
-    contadorCont.appendChild(btnMinus);
-    contadorCont.appendChild(contador);
-    contadorCont.appendChild(btnPlus);
+        const contador = document.createElement('span');
+        contador.textContent = '0';
+        contador.className = 'contador';
 
-    div.appendChild(contadorCont);
+        const btnPlus = document.createElement('button');
+        btnPlus.textContent = '+';
+        btnPlus.className = 'btn-contador btn-plus';
 
-    return div;
-}
+        btnPlus.addEventListener('click', () => {
+            contador.textContent = String(parseInt(contador.textContent) + 1);
+        });
 
+        btnMinus.addEventListener('click', () => {
+            let current = parseInt(contador.textContent);
+            if (current > 0) {
+                contador.textContent = String(current - 1);
+            }
+        });
+
+        contadorCont.appendChild(btnMinus);
+        contadorCont.appendChild(contador);
+        contadorCont.appendChild(btnPlus);
+
+        div.appendChild(contadorCont);
+
+        const btnCarrito = document.createElement('button');
+        btnCarrito.textContent = 'Agregar al carrito';
+        btnCarrito.className = 'btn-carrito';
+        div.appendChild(btnCarrito);
+
+        return div;
+    }
 }
