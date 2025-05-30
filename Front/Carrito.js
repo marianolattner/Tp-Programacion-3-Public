@@ -1,4 +1,4 @@
-export class Ticket {
+export class Carrito {
     constructor(titulo, precio, imagen,cantidad) {
         this.titulo = titulo;
         this.precio = precio;
@@ -34,7 +34,8 @@ export class Ticket {
         coinImg.src = 'images/coins.png';
         coinImg.alt = 'Moneda';
         coinImg.className = 'icono-moneda';  
-        td2.appendChild(coinImg);
+
+        td3.appendChild(coinImg);
 
 
         

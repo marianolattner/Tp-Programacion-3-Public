@@ -1,15 +1,18 @@
-
+html{
+    
+  cursor: url("./images/image.png") 4 4, auto;
+}
 :root {
-  --brown-color: #050505;
-  --orange-color:#ea7320;
+  --brown-color: rgb(22, 31, 50);
+  --orange-color:#C8AA6E;
   --gray-color:#3a3a3a;
   overflow: hidden; 
-
+  
   display: flex;
   justify-content: center;
 }
-body{
-    background-color:var(--brown-color);
+.bodyContenedor{
+  background-color:var(--brown-color);
 }
 .prueba{
     background: var(--orange-color);
@@ -35,16 +38,20 @@ body{
 
 .myForm .btnEnviar{
     margin-top: 35px;
-    width: 100%;
+    width: 70%;
     height: 40px;
     background:var(--orange-color);
+    font-family:monospace;
+    font-size: 21px;
+    height: 70px;
 }
 
 .myForm .btnEnviar:hover{
     color:white;
     transform: scale(1.03);
     box-shadow: 0 0 10px;
-    background: var(--gray-color);
+    
+    /*background: var(--gray-color);*/
 }
 
 
@@ -53,12 +60,15 @@ body{
 }
 
 
+
+
 @keyframes ball-rise {
   from {
     transform: translateY(0);
 
   }
   to {
+    scale:119%;
     transform: translateY(110vh);
     
   }
