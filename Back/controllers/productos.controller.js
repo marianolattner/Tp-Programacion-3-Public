@@ -7,8 +7,8 @@ class ProductoController {
    * @param {response} res
    */
   static async traerTodos(req, res) {
-    const prods = await ProductoModel.findAll();
-    res.send(prods);
+    const motos = await ProductoModel.findAll();
+    res.send(motos);
   }
 
   /**
@@ -26,7 +26,8 @@ class ProductoController {
    * @param {response} res
    */
   static async crear(req, res) {
-
+    // const body = req.body;
+    // const marca = body.marca;
     try {
       const marca = req.body.marca;
       const resultado = await ProductoModel.create({ marca: marca });
@@ -53,11 +54,13 @@ class ProductoController {
   }
 
   /**
-
+   * Trae el id por params
+   * /:id
    * @param {request} req
    * @param {response} res
    */
   static async eliminar(req, res) {
+    // const { id } = req.params;
     const id = req.params.id;
     const resultado = await ProductoModel.destroy({
       where: { id: id },
