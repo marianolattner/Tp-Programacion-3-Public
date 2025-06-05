@@ -7,8 +7,8 @@ class ProductoController {
    * @param {response} res
    */
   static async traerTodos(req, res) {
-    const motos = await ProductoModel.findAll();
-    res.send(motos);
+    const productos = await ProductoModel.findAll();
+    res.send(productos);
   }
 
   /**
@@ -25,29 +25,30 @@ class ProductoController {
    * @param {request} req
    * @param {response} res
    */
-  static async crear(req, res) {
-    // const body = req.body;
-    // const marca = body.marca;
-    try {
-      const marca = req.body.marca;
-      const resultado = await ProductoModel.create({ marca: marca });
-      res.send(resultado);
-    } catch (error) {
-      console.log(error);
-      res.status(400);
-      res.send({ error: "Hubo un error" });
-    }
-  }
 
+  
+  static async crear(req, res) {
+
+    const { nombre, img, precio, cantidad } = req.body;
+
+    const resultado = await ProductoModel.create({
+      nombre,
+      img,
+      precio,
+      cantidad,
+    });
+
+    res.send(resultado);
+  }
   /**
    * @param {request} req
    * @param {response} res
    */
   static async modificar(req, res) {
     const id = req.params.id;
-    const marca = req.body.marca;
+    const {nombre,img,precio,cantidad} = req.body;
     const resultado = await ProductoModel.update(
-      { marca: marca },
+      { nombre: nombre,img: img,precio: precio,cantidad: cantidad },
       { where: { id: id } }
     );
     res.send(resultado);
