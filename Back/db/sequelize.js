@@ -1,9 +1,7 @@
 const { Sequelize } = require("sequelize");
 
-console.log("Entra a sequelize y lo levanta");
-
 const sequelize = new Sequelize(
-  "autos_2025_c1",
+  "liga-de-campeones",
   process.env.SQL_USER,
   process.env.SQL_PASSWORD,
   {
@@ -12,4 +10,8 @@ const sequelize = new Sequelize(
     port: process.env.SQL_PORT,
   }
 );
+
+
+
+
 module.exports = sequelize;
