@@ -7,33 +7,41 @@ html{
   --orange-color:#C8AA6E;
   --gray-color:#3a3a3a;
   overflow: hidden; 
-  
   display: flex;
   justify-content: center;
 }
-.bodyContenedor{
-  background-color:var(--brown-color);
-}
-.prueba{
-    background: var(--orange-color);
-}
-.ball {
-  border-radius: 50%;
-  height: 10vh;
-  aspect-ratio: 1 / 1;
-  animation: 3s linear  0s infinite  ball-rise;
+.video{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
 }
 
 .contenedor{
     display: grid;
-    grid-template-rows: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 2fr 2fr;
     grid-template-columns: 500px;
+    z-index: 1;
 }
 
 .myForm{
     text-align: center;
-    grid-row: 3;
+    grid-row: 2;
     z-index: 1;
+}
+
+.myForm label{
+  font-size: 40px;
+  text-shadow: black 0 -4px;
+}
+
+.myForm input{
+  margin-top: 15px;
+  margin-left: 75px;
+  width:70%;
 }
 
 .myForm .btnEnviar{
@@ -42,34 +50,17 @@ html{
     height: 40px;
     background:var(--orange-color);
     font-family:monospace;
-    font-size: 21px;
+    font-size: 25px;
     height: 70px;
 }
 
 .myForm .btnEnviar:hover{
-    color:white;
-    transform: scale(1.03);
+    color: white;
+    transform: scale(1.05);
     box-shadow: 0 0 10px;
     
     /*background: var(--gray-color);*/
 }
 
 
-.ball-principal{
-    z-index: -1;
-}
 
-
-
-
-@keyframes ball-rise {
-  from {
-    transform: translateY(0);
-
-  }
-  to {
-    scale:119%;
-    transform: translateY(110vh);
-    
-  }
-}
