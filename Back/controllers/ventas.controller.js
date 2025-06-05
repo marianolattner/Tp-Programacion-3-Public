@@ -7,8 +7,8 @@ class VentaController {
    * @param {response} res
    */
   static async traerTodos(req, res) {
-    const motos = await VentaModel.findAll();
-    res.send(motos);
+    const ventas = await VentaModel.findAll();
+    res.send(ventas);
   }
 
   /**
@@ -27,8 +27,8 @@ class VentaController {
    */
   static async crear(req, res) {
     try {
-      const marca = req.body.marca;
-      const resultado = await VentaModel.create({ marca: marca });
+      const {nombre,fecha,precioTotal} = req.body;
+      const resultado = await VentaModel.create({ nombre,fecha,precioTotal });
       res.send(resultado);
     } catch (error) {
       console.log(error);
