@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ticket de Compra</title>
+    <link rel="stylesheet" href="style_ticket.css" />
+    <link rel="icon" type="image/jpg" href="./images/LOL_Logo.png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+
+<body>
+    <main id="main-ticket">
+        <header id="header-ticket">
+            <h1>Ticket de Compra</h1>
+            <button id="btn-volver">← Volver a la Tienda</button>
+        </header>
+
+        <section id="ticket-content">
+            <!-- Aquí van los productos agregados al carrito -->
+        </section>
+
+        <footer id="footer-ticket">
+            <div id="total-container">
+                <span>Total: </span>
+                <span id="total-amount">0</span>
+                <img src="images/coins.png" alt="Moneda" class="icono-moneda" />
+            </div>
+            <button id="btn-confirmar" class="btn-confirmar">Confirmar Compra</button>
+        </footer>
+    </main>
+
+    <script type="module" src="script_ticket.js"></script>
+</body>
+
+</html>
