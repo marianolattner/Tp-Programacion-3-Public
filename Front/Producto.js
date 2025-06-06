@@ -1,8 +1,9 @@
 export class Producto {
-    constructor(titulo, precio, imagen) {
+    constructor(titulo, precio, imagen, tipo) {
         this.titulo = titulo;
         this.precio = precio;
         this.imagen = imagen;
+        this.tipo = tipo
     }
 
     createHtmlElement() {
@@ -74,4 +75,6 @@ export class Producto {
 
         return div;
     }
+
 }
+

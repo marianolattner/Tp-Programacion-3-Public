@@ -255,3 +255,39 @@ body {
     background-color: #16a34a;
     transform: scale(1.03);
 }
+
+#boton-logo {
+    background-color: #1f2937;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-filtro {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #3b82f6;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: left;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-filtro:hover {
+    background-color: #2563eb;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px #3b82f6;
+}
+
+.btn-filtro.activo {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    font-weight: 900;
+    box-shadow: 0 0 12px #1e40af;
+    transform: scale(1.08);
+}
