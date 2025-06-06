@@ -1,9 +1,10 @@
 export class Producto {
-    constructor(titulo, precio, imagen, tipo) {
+    constructor(titulo, precio, imagen, tipo, cantidad = 0) {
         this.titulo = titulo;
         this.precio = precio;
         this.imagen = imagen;
         this.tipo = tipo;
+        this.cantidad = cantidad
     }
 
     createHtmlElement() {
@@ -43,7 +44,7 @@ export class Producto {
         btnMinus.className = 'btn-contador btn-minus';
 
         const contador = document.createElement('span');
-        contador.textContent = '0';
+        contador.textContent = this.cantidad;
         contador.className = 'contador';
 
         const btnPlus = document.createElement('button');
@@ -88,22 +89,32 @@ export class Producto {
 
         div.appendChild(btnCarrito);
 
-        function updateCartItem(title, quantity) {
+        const updateCartItem = (title, quantity) => {
             const cart = JSON.parse(localStorage.getItem('cart')) || {};
+
             if (quantity > 0) {
-                cart[title] = quantity;
+                cart[title] = {
+                    titulo: this.titulo,
+                    precio: this.precio,
+                    imagen: this.imagen,
+                    tipo: this.tipo,
+                    cantidad: quantity
+                };
             } else {
                 delete cart[title];
             }
             localStorage.setItem('cart', JSON.stringify(cart));
-        }
+        };
+
 
         const savedCart = JSON.parse(localStorage.getItem('cart')) || {};
         if (savedCart[this.titulo]) {
-            contador.textContent = savedCart[this.titulo];
+            contador.textContent = savedCart[this.titulo].cantidad;
+
         }
 
         return div;
     }
 
 }
+

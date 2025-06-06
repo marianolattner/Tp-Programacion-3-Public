@@ -80,7 +80,7 @@ function filtrarProductos(tipo) {
 
 
 document.getElementById('boton-logo').addEventListener('click', () => {
-    localStorage.removeItem('carrito');
+    localStorage.removeItem('cart');
     console.log('Carrito eliminado del localStorage');
 });
 
