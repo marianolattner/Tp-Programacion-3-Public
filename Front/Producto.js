@@ -69,37 +69,43 @@ export class Producto {
         const btnCarrito = document.createElement('button');
         btnCarrito.textContent = 'Agregar al carrito';
         btnCarrito.className = 'btn-carrito';
-
         btnCarrito.addEventListener('click', () => {
             const cantidad = parseInt(contador.textContent);
-            if (cantidad === 0) return;
-
-            const productoCarrito = {
-                titulo: this.titulo,
-                precio: this.precio,
-                imagen: this.imagen,
-                tipo: this.tipo,
-                cantidad: cantidad
-            };
-
-            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
-
-            const indexExistente = carrito.findIndex(item => item.titulo === this.titulo);
-
-            if (indexExistente !== -1) {
-                carrito[indexExistente].cantidad += cantidad;
-            } else {
-                carrito.push(productoCarrito);
+            if (cantidad > 0) {
+                const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+                const index = carrito.findIndex(p => p.titulo === this.titulo);
+                if (index !== -1) {
+                    carrito[index].cantidad += cantidad;
+                } else {
+                    carrito.push({
+                        titulo: this.titulo,
+                        precio: this.precio,
+                        imagen: this.imagen,
+                        tipo: this.tipo,
+                        cantidad: cantidad
+                    });
+                }
+                localStorage.setItem('carrito', JSON.stringify(carrito));
+                Toastify({
+                    text: `${this.titulo} agregado al carrito`,
+                    duration: 2000,
+                    gravity: "top",
+                    position: "right",
+                    backgroundColor: "#4CAF50"
+                }).showToast();
+                contador.textContent = '0';
             }
-
-            localStorage.setItem('carrito', JSON.stringify(carrito));
-
-            alert(`${this.titulo} agregado al carrito (${cantidad})`);
-            contador.textContent = '0';
         });
 
         div.appendChild(btnCarrito);
 
         return div;
     }
+}
+
+const botonLogo = document.getElementById('boton-logo');
+if (botonLogo) {
+    botonLogo.addEventListener('click', () => {
+        localStorage.removeItem('carrito');
+    });
 }
