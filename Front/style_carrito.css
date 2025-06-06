@@ -1,129 +1,165 @@
-html{
-    overflow-y: hidden;
+html {
+  overflow-y: hidden;
 }
 #main-products {
-    display: grid;
-    grid-template-rows: 100px auto;
-    grid-template-columns: 200px 1fr;
-    height: 100vh;
+  display: grid;
+  grid-template-rows: 100px auto;
+  grid-template-columns: 200px 1fr;
+  height: 100vh;
+}
+#productos-contenedor{
+    overflow-y: scroll;
 }
 #header-products {
-    background-color: #1f2937;
-    grid-row: 1;
-    grid-column: 2 / 3; 
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px;
-    gap: 12px;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
-    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
-    position: relative;
+  background-color: #1f2937;
+  grid-row: 1;
+  grid-column: 2 / 3;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  gap: 12px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+  font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+  position: relative;
 }
 
 #nav-bar-container {
-    grid-row: 1/3;
-    grid-column: 1;
-    background-color: #1f2937;
-    color: #f9fafb;
-    padding: 20px;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
-    position: relative;
+  grid-row: 1/3;
+  grid-column: 1;
+  background-color: #1f2937;
+  color: #f9fafb;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+.navegacion-productos {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    background-color: #f0f0f0;
+    padding: 10px 0;
+    z-index: 1;
+}
+
+.btn-navegacion {
+    text-decoration: none;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-navegacion:hover {
+    background-color: #2563eb;
+    transform: scale(1.05);
 }
 
 #header-products h1 {
-    margin: 0;
-    font-size: 24px;
-    text-align: center;
-    flex: 1;
-    color: #f9fafb;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+  margin: 0;
+  font-size: 24px;
+  text-align: center;
+  flex: 1;
+  color: #f9fafb;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
 }
 
-
 #menu-toggle {
-    background: none;
-    border: none;
-    color: black;
-    font-size: 28px;
-    cursor: pointer;
-    padding: 10px;
-    margin-bottom: 10px;
-    transition: transform 0.2s ease;
+  background: none;
+  border: none;
+  color: black;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 10px;
+  margin-bottom: 10px;
+  transition: transform 0.2s ease;
 }
 
 #menu-toggle:hover {
-    transform: scale(1.1);
+  transform: scale(1.1);
 }
 
 .menu {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    display: none;
-    flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: none;
+  flex-direction: column;
 }
 
 .menu li {
-    margin-bottom: 15px;
-    transition: transform 0.2s ease;
+  margin-bottom: 15px;
+  transition: transform 0.2s ease;
 }
 
 .menu li a {
-    display: block;
-    padding: 10px 12px;
-    background-color: #3b82f6;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: all 0.3s ease;
+  display: block;
+  padding: 10px 12px;
+  background-color: #3b82f6;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: all 0.3s ease;
 }
 
 .menu li a:hover {
-    background-color: #2563eb;
-    transform: scale(1.05);
-    box-shadow: 0 0 10px #3b82f6;
+  background-color: #2563eb;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #3b82f6;
 }
 
 .menu li a.activo {
-    background-color: #2563eb;
-    color: white;
-    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.3);
+  background-color: #2563eb;
+  color: white;
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 #nav-bar-container.active .menu {
-    display: flex;
+  display: flex;
 }
-
 
 #logo {
-    width: 90px;
-    height: auto;
-    margin-right: 15px;
+  width: 90px;
+  height: auto;
+  margin-right: 15px;
 }
-
-
-
-
 
 .icono-moneda {
-    width: 24px;
-    height: 24px;
+  width: 24px;
+  height: 24px;
+}
+td{
+    width: 1%;
+}
+.tdCantidad p{
+    text-align: center;
+    font-size: 30px;
+    display: block;
+}
+.tdCantidad button{
+    width: 100px;
+    margin-left: 100px;
 }
 
-
+.tdPrecio {
+  width: 1%;
+}
 
 
 .ball {
   border-radius: 50%;
   height: 7vh;
   aspect-ratio: 1 / 1;
-  animation: 3s linear  0s infinite  ball-rise;
+  margin-left: 15px;
 }
 
-.btn-table{
-    margin:45px;
-}
+
