@@ -58,54 +58,52 @@ export class Producto {
             let current = parseInt(contador.textContent);
             if (current > 0) {
                 contador.textContent = String(current - 1);
+                updateCartItem(this.titulo, current - 1);
             }
         });
 
         contadorCont.appendChild(btnMinus);
         contadorCont.appendChild(contador);
         contadorCont.appendChild(btnPlus);
+
         div.appendChild(contadorCont);
 
         const btnCarrito = document.createElement('button');
         btnCarrito.textContent = 'Agregar al carrito';
         btnCarrito.className = 'btn-carrito';
+
         btnCarrito.addEventListener('click', () => {
-            const cantidad = parseInt(contador.textContent);
-            if (cantidad > 0) {
-                const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
-                const index = carrito.findIndex(p => p.titulo === this.titulo);
-                if (index !== -1) {
-                    carrito[index].cantidad += cantidad;
-                } else {
-                    carrito.push({
-                        titulo: this.titulo,
-                        precio: this.precio,
-                        imagen: this.imagen,
-                        tipo: this.tipo,
-                        cantidad: cantidad
-                    });
-                }
-                localStorage.setItem('carrito', JSON.stringify(carrito));
+            const quantity = parseInt(contador.textContent);
+            if (quantity > 0) {
+                updateCartItem(this.titulo, quantity);
                 Toastify({
                     text: `${this.titulo} agregado al carrito`,
-                    duration: 2000,
+                    duration: 3000,
                     gravity: "top",
                     position: "right",
-                    backgroundColor: "#4CAF50"
+                    backgroundColor: "linear-gradient(to right, #00b09b, #96c93d)"
                 }).showToast();
-                contador.textContent = '0';
             }
         });
 
         div.appendChild(btnCarrito);
 
+        function updateCartItem(title, quantity) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || {};
+            if (quantity > 0) {
+                cart[title] = quantity;
+            } else {
+                delete cart[title];
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        const savedCart = JSON.parse(localStorage.getItem('cart')) || {};
+        if (savedCart[this.titulo]) {
+            contador.textContent = savedCart[this.titulo];
+        }
+
         return div;
     }
-}
 
-const botonLogo = document.getElementById('boton-logo');
-if (botonLogo) {
-    botonLogo.addEventListener('click', () => {
-        localStorage.removeItem('carrito');
-    });
 }
