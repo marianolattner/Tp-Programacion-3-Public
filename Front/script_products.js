@@ -1,5 +1,7 @@
 import { Producto } from './Producto.js';
 
+let paginaActual = 1;
+const productosPorPagina = 6;
 
 const toggleBtn = document.getElementById('menu-toggle');
 const navBar = document.getElementById('nav-bar-container');
@@ -77,4 +79,8 @@ function filtrarProductos(tipo) {
 }
 
 
+document.getElementById('boton-logo').addEventListener('click', () => {
+    localStorage.removeItem('carrito');
+    console.log('Carrito eliminado del localStorage');
+});
 

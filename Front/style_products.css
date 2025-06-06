@@ -54,36 +54,6 @@ body {
     flex-direction: column;
 }
 
-.menu li {
-    margin-bottom: 15px;
-    transition: transform 0.2s ease;
-}
-
-.menu li a {
-    display: block;
-    padding: 10px 12px;
-    background-color: #3b82f6;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-.menu li a:hover {
-    background-color: #2563eb;
-    transform: scale(1.05);
-    box-shadow: 0 0 10px #3b82f6;
-}
-
-.menu li a.activo {
-    background-color: #1d4ed8;
-    color: #ffffff;
-    font-weight: 900;
-    box-shadow: 0 0 12px #1e40af;
-    transform: scale(1.08);
-}
-
 
 #nav-bar-container.active .menu {
     display: flex;

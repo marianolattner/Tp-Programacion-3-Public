@@ -3,7 +3,7 @@ export class Producto {
         this.titulo = titulo;
         this.precio = precio;
         this.imagen = imagen;
-        this.tipo = tipo
+        this.tipo = tipo;
     }
 
     createHtmlElement() {
@@ -35,7 +35,6 @@ export class Producto {
         precio.appendChild(precioTexto);
         div.appendChild(precio);
 
-
         const contadorCont = document.createElement('div');
         contadorCont.className = 'contador-container';
 
@@ -65,16 +64,42 @@ export class Producto {
         contadorCont.appendChild(btnMinus);
         contadorCont.appendChild(contador);
         contadorCont.appendChild(btnPlus);
-
         div.appendChild(contadorCont);
 
         const btnCarrito = document.createElement('button');
         btnCarrito.textContent = 'Agregar al carrito';
         btnCarrito.className = 'btn-carrito';
+
+        btnCarrito.addEventListener('click', () => {
+            const cantidad = parseInt(contador.textContent);
+            if (cantidad === 0) return;
+
+            const productoCarrito = {
+                titulo: this.titulo,
+                precio: this.precio,
+                imagen: this.imagen,
+                tipo: this.tipo,
+                cantidad: cantidad
+            };
+
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+            const indexExistente = carrito.findIndex(item => item.titulo === this.titulo);
+
+            if (indexExistente !== -1) {
+                carrito[indexExistente].cantidad += cantidad;
+            } else {
+                carrito.push(productoCarrito);
+            }
+
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+
+            alert(`${this.titulo} agregado al carrito (${cantidad})`);
+            contador.textContent = '0';
+        });
+
         div.appendChild(btnCarrito);
 
         return div;
     }
-
 }
-
