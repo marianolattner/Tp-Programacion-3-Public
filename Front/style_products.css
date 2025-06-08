@@ -37,7 +37,7 @@ body {
     font-size: 28px;
     cursor: pointer;
     padding: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
     transition: transform 0.2s ease;
 }
 
@@ -261,4 +261,10 @@ body {
     font-weight: 900;
     box-shadow: 0 0 12px #1e40af;
     transform: scale(1.08);
+}
+
+#ordenar-precio,
+#ordenar-alfabeticamente,
+#boton-carrito {
+    margin-top: 10px;
 }

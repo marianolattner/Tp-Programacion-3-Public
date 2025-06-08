@@ -3,10 +3,13 @@ import { Producto } from './Producto.js';
 let paginaActual = 1;
 const productosPorPagina = 6;
 
+let ordenActual = 'ninguno';
+let tipoFiltroActual = 'todos';
+
 const toggleBtn = document.getElementById('menu-toggle');
 const navBar = document.getElementById('nav-bar-container');
 
-toggleBtn.addEventListener('click', () => {
+toggleBtn.addEventListener('click', function () {
     navBar.classList.toggle('active');
 });
 
@@ -45,42 +48,104 @@ const productos = [
 ];
 
 const contenedor = document.getElementById('productos-contenedor');
-productos.forEach(producto => {
-    contenedor.appendChild(producto.createHtmlElement());
-});
 
-const filtros = document.querySelectorAll('.btn-filtro');
-
-filtros.forEach(boton => {
-    boton.addEventListener('click', () => {
-        filtros.forEach(btn => btn.classList.remove('activo'));
-        boton.classList.add('activo');
-
-        const tipo = boton.dataset.tipo;
-        filtrarProductos(tipo);
+function ordenarPorPrecio(productos) {
+    const productosOrdenados = [...productos];
+    productosOrdenados.sort(function (a, b) {
+        return a.precio - b.precio;
     });
-});
+    return productosOrdenados;
+}
 
+function ordenarAlfabeticamente(productos) {
+    const productosOrdenados = [...productos];
+    productosOrdenados.sort(function (a, b) {
+        return a.titulo.localeCompare(b.titulo);
+    });
+    return productosOrdenados;
+}
 
-function filtrarProductos(tipo) {
+function aplicarFiltrosYOrdenamiento() {
     contenedor.innerHTML = "";
 
     let productosFiltrados;
 
-    if (tipo === "todos") {
+    if (tipoFiltroActual === "todos") {
         productosFiltrados = productos;
     } else {
-        productosFiltrados = productos.filter(p => p.tipo === tipo);
+        productosFiltrados = productos.filter(function (p) {
+            return p.tipo === tipoFiltroActual;
+        });
     }
 
-    productosFiltrados.forEach(producto => {
+    if (ordenActual === 'precio') {
+        productosFiltrados = ordenarPorPrecio(productosFiltrados);
+    } else if (ordenActual === 'alfabetico') {
+        productosFiltrados = ordenarAlfabeticamente(productosFiltrados);
+    }
+
+    productosFiltrados.forEach(function (producto) {
         contenedor.appendChild(producto.createHtmlElement());
     });
 }
 
+function filtrarProductos(tipo) {
+    tipoFiltroActual = tipo;
+    aplicarFiltrosYOrdenamiento();
+}
 
-document.getElementById('boton-logo').addEventListener('click', () => {
-    localStorage.removeItem('cart');
-    console.log('Carrito eliminado del localStorage');
+const filtros = document.querySelectorAll('.btn-filtro[data-tipo]');
+filtros.forEach(function (boton) {
+    boton.addEventListener('click', function () {
+        filtros.forEach(function (btn) {
+            btn.classList.remove('activo');
+        });
+        boton.classList.add('activo');
+
+        const tipo = boton.dataset.tipo;
+        ordenActual = 'ninguno';
+        document.getElementById('ordenar-precio').classList.remove('activo');
+        document.getElementById('ordenar-alfabeticamente').classList.remove('activo');
+        filtrarProductos(tipo);
+    });
 });
 
+document.getElementById('ordenar-precio').addEventListener('click', function () {
+    if (ordenActual === 'precio') {
+        ordenActual = 'ninguno';
+    } else {
+        ordenActual = 'precio';
+    }
+
+    aplicarFiltrosYOrdenamiento();
+
+    document.getElementById('ordenar-alfabeticamente').classList.remove('activo');
+    if (ordenActual === 'precio') {
+        document.getElementById('ordenar-precio').classList.add('activo');
+    } else {
+        document.getElementById('ordenar-precio').classList.remove('activo');
+    }
+});
+
+document.getElementById('ordenar-alfabeticamente').addEventListener('click', function () {
+    if (ordenActual === 'alfabetico') {
+        ordenActual = 'ninguno';
+    } else {
+        ordenActual = 'alfabetico';
+    }
+
+    aplicarFiltrosYOrdenamiento();
+
+    document.getElementById('ordenar-precio').classList.remove('activo');
+    if (ordenActual === 'alfabetico') {
+        document.getElementById('ordenar-alfabeticamente').classList.add('activo');
+    } else {
+        document.getElementById('ordenar-alfabeticamente').classList.remove('activo');
+    }
+});
+
+document.getElementById('boton-logo').addEventListener('click', function () {
+    localStorage.removeItem('cart');
+});
+
+aplicarFiltrosYOrdenamiento();
