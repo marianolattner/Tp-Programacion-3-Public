@@ -103,12 +103,12 @@ body {
     grid-row: 2;
     grid-column: 2;
     background-color: #f0f0f0;
-    padding: 0 20px 20px 20px;
+    padding: 20px;
     overflow-y: scroll;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
+    align-items: start;
 }
 
 .navegacion-productos {
@@ -143,13 +143,16 @@ body {
     border-radius: 10px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     padding: 12px 10px;
-    margin: 10px;
-    width: 200px;
-    max-height: 370px;
-    overflow: hidden;
     text-align: center;
     font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
     transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 370px;
+    box-sizing: border-box;
+    position: relative;
+    justify-content: space-between;
 }
 
 .tarjeta-producto:hover {
@@ -197,11 +200,11 @@ body {
 .precio-container {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     font-size: 20px;
     font-weight: bold;
     margin-top: 10px;
-    margin-left: 58px;
     margin-bottom: 16px;
 }
 
@@ -220,12 +223,16 @@ body {
     font-weight: bold;
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 100%;
+    margin-top: auto;
+    /* Empuja el botón hacia abajo */
 }
 
 .btn-carrito:hover {
     background-color: #16a34a;
     transform: scale(1.03);
 }
+
 
 #boton-logo {
     background-color: #1f2937;
@@ -267,4 +274,31 @@ body {
 #ordenar-alfabeticamente,
 #boton-carrito {
     margin-top: 10px;
+}
+
+.contador-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 5px 0;
+}
+
+@media (max-width: 1050px) {
+    #productos-contenedor {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    #productos-contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    #productos-contenedor {
+        grid-template-columns: 1fr;
+    }
 }
