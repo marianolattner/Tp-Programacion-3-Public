@@ -1,56 +1,25 @@
-// function traerBolas() {
+const e = document.querySelector(".myForm").addEventListener("submit", handleSubmit);
 
-//     const contenedor = document.getElementById("ball-principal");
-//     const position = [0,300,600,900,1200,1500,1800,2100];
-//     for (let i = 0; i < position.length ; i++) {
-//         contenedor.appendChild(createHtmlElement(position[i]));
-//     }
-// }
-
-
-
-// function createHtmlElement(position){
-//     const contenedor = document.createElement("img");
-//     contenedor.classList.add("ball");
-//     contenedor.style.position = "absolute";
-//     contenedor.style.left = `${position}px`;
-//     contenedor.src=`./images/${getRandomInt(20)}.png`;
-//     contenedor.alt ="";
-
-//     return contenedor;
-
-// }
+function btnSweetAlert(parm){
+    Swal.fire({
+    title: parm.title,
+    icon: parm.icon,
+    draggable: true,
+    isConfirmed: true
+});  
+}
 
 
-// traerBolas();
-
-// function getRandomInt(max) {
-//   return Math.floor(Math.random() * max);
-// }
-
-
-function traerBolas() {
-
-    const contenedor = document.getElementById("ball-principal");
-    const position = [200, 800, 1400];
-    for (let i = 0; i < position.length; i++) {
-        contenedor.appendChild(createHtmlElement(position[i]));
+function handleSubmit(e){
+    e.preventDefault();
+    let parm = {'title':'Ingrese por favor un nombre','icon':'error'};
+    const inputText = e.target[0].value;
+    if(inputText === ''){
+        btnSweetAlert(parm);
+    }else{
+        localStorage.setItem("nombre",inputText);
+        window.location.href = "http://127.0.0.1:5500/front/items.html";
     }
+    
 }
-
-
-
-function createHtmlElement(position) {
-    const contenedor = document.createElement("img");
-    contenedor.classList.add("ball");
-    contenedor.style.position = "absolute";
-    contenedor.style.left = `${position}px`;
-    contenedor.src = `./images/pocion_vida.webp`;
-
-    return contenedor;
-
-}
-
-
-traerBolas();
 
