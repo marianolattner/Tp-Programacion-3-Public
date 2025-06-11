@@ -1,86 +1,86 @@
-export class Carrito {
-    constructor(titulo, precio, imagen,cantidad) {
-        this.titulo = titulo;
-        this.precio = precio;
-        this.imagen = imagen;
-        this.cantidad = cantidad;
-    }
+document.addEventListener("DOMContentLoaded", () => {
+  const carritoContent = document.getElementById("productos-contenedor");
+  const totalAmount = document.getElementById("total-amount");
 
-    createHtmlElement() {
-        const div = document.getElementById('table');
-        
-        const tbody = document.createElement('tbody');
-        div.appendChild(tbody);
+  const cart = JSON.parse(localStorage.getItem("cart")) || {};
 
-        const tr = document.createElement('tr');
-       
-        tbody.appendChild(tr);
+  if (Object.keys(cart).length === 0) {
+    carritoContent.innerHTML = "<p>El carrito está vacío.</p>";
+    return;
+  }
 
+  let total = 0;
 
-        const td = document.createElement('td');
-        td.textContent = this.titulo ;
-        td.className = 'tdNombre';
-        tr.appendChild(td);
+  Object.values(cart).forEach((producto) => {
+    const { titulo, precio, cantidad, imagen } = producto;
+    const subtotal = precio * cantidad;
+    total += subtotal;
 
-        const td3 = document.createElement('td');
-        td3.textContent = this.precio * this.cantidad;
-        td3.className = 'tdTotal';
-        tr.appendChild(td3);
+    const item = document.getElementById("table");
+    
 
-        const td4 = document.createElement('td');
-        const p = document.createElement('p');
-        td4.append(p);
-        p.textContent = this.cantidad;
-        td4.className = 'tdCantidad';
+    const tbody = document.createElement("tbody");
+    item.appendChild(tbody);
 
+    const tr = document.createElement("tr");
 
-        tr.appendChild(td4);
-        
-        
-        const btnSumar = document.createElement('button');
-        btnSumar.textContent = '+';
-        btnSumar.className = 'btn btn-success';
-        td4.append(btnSumar);
-        
-        const btnRestar = document.createElement('button');
-        btnRestar.textContent = '-';
-        btnRestar.className = 'btn btn-danger';
-        td4.append(btnRestar);
+    tbody.appendChild(tr);
 
-        const coinImg = document.createElement('img');
-        coinImg.src = 'images/coins.png';
-        coinImg.alt = 'Moneda';
-        coinImg.className = 'icono-moneda';  
+    const td = document.createElement("td");
+    td.textContent = titulo;
+    td.className = "tdNombre";
+    tr.appendChild(td);
 
-        
-        
-        
-        td3.appendChild(coinImg);
-        
-        const img = document.createElement('img');
-        img.src = this.imagen;
-        img.alt = `Imagen de ${this.titulo}`;
-        img.className = 'ball';
-        td.append(img);
-        
+    const td3 = document.createElement("td");
+    td3.textContent = precio * cantidad;
+    td3.className = "tdTotal";
+    tr.appendChild(td3);
 
-        const td2 = document.createElement('td');
-        td2.textContent = this.precio ;
-        td2.className = 'tdPrecio';
-        tr.appendChild(td2);
+    const td4 = document.createElement("td");
+    const p = document.createElement("p");
+    td4.append(p);
+    p.textContent = cantidad;
+    td4.className = "tdCantidad";
 
+    tr.appendChild(td4);
 
+    const btnSumar = document.createElement("button");
+    btnSumar.textContent = "+";
+    btnSumar.className = "btn btn-success";
+    td4.append(btnSumar);
 
-        const coinImg2 = document.createElement('img');
-        coinImg2.src = 'images/coins.png';
-        coinImg2.alt = 'Moneda';
-        coinImg2.className = 'icono-moneda';  
-        
-        td2.appendChild(coinImg2);
+    const btnRestar = document.createElement("button");
+    btnRestar.textContent = "-";
+    btnRestar.className = "btn btn-danger";
+    td4.append(btnRestar);
 
+    const coinImg = document.createElement("img");
+    coinImg.src = "images/coins.png";
+    coinImg.alt = "Moneda";
+    coinImg.className = "icono-moneda";
 
+    td3.appendChild(coinImg);
 
- 
-        return div;
-    }
-}
+    const img = document.createElement("img");
+    img.src = imagen;
+    img.alt = `Imagen de ${titulo}`;
+    img.className = "ball";
+    td.append(img);
+
+    const td2 = document.createElement("td");
+    td2.textContent = precio;
+    td2.className = "tdPrecio";
+    tr.appendChild(td2);
+
+    const coinImg2 = document.createElement("img");
+    coinImg2.src = "images/coins.png";
+    coinImg2.alt = "Moneda";
+    coinImg2.className = "icono-moneda";
+
+    td2.appendChild(coinImg2);
+
+    carritoContent.appendChild(item);
+  });
+
+  totalAmount.textContent = total;
+});
