@@ -26,14 +26,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tbody.appendChild(tr);
 
+
+
     const td = document.createElement("td");
     td.textContent = titulo;
     td.className = "tdNombre";
     tr.appendChild(td);
+    //td.style = "width:50px;";
+
+    const img = document.createElement("img");
+    img.src = imagen;
+    img.alt = `Imagen de ${titulo}`;
+    img.className = "ball";
+    td.append(img);
 
     const td3 = document.createElement("td");
     td3.textContent = precio * cantidad;
     td3.className = "tdTotal";
+    td3.style = "width:50px;text-align:center;";
     tr.appendChild(td3);
 
     const td4 = document.createElement("td");
@@ -41,17 +51,21 @@ document.addEventListener("DOMContentLoaded", () => {
     td4.append(p);
     p.textContent = cantidad;
     td4.className = "tdCantidad";
+    td4.style = "width:10px;text-align:center;";
+
 
     tr.appendChild(td4);
 
     const btnSumar = document.createElement("button");
     btnSumar.textContent = "+";
-    btnSumar.className = "btn btn-success";
+    btnSumar.className = "btn";
+    btnSumar.style = "background:#ea7320;color:white;padding:20px;";
     td4.append(btnSumar);
 
     const btnRestar = document.createElement("button");
     btnRestar.textContent = "-";
-    btnRestar.className = "btn btn-danger";
+    btnRestar.className = "btn";
+    btnRestar.style = "background:#ea7320;color:white;padding:20px;margin-left:15px";
     td4.append(btnRestar);
 
     const coinImg = document.createElement("img");
@@ -61,15 +75,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     td3.appendChild(coinImg);
 
-    const img = document.createElement("img");
-    img.src = imagen;
-    img.alt = `Imagen de ${titulo}`;
-    img.className = "ball";
-    td.append(img);
+
 
     const td2 = document.createElement("td");
     td2.textContent = precio;
     td2.className = "tdPrecio";
+    td2.style = "width:50px;";    
     tr.appendChild(td2);
 
     const coinImg2 = document.createElement("img");
