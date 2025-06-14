@@ -58,15 +58,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const btnSumar = document.createElement("button");
     btnSumar.textContent = "+";
-    btnSumar.className = "btn";
+    btnSumar.className = "btn btn-contador btn-plus'";
     btnSumar.style = "background:#ea7320;color:white;padding:20px;";
     td4.append(btnSumar);
+
+
+
+    btnSumar.addEventListener('click', () => {
+        td4.textContent = String(parseInt(td4.textContent) + 1);
+    });
+
 
     const btnRestar = document.createElement("button");
     btnRestar.textContent = "-";
     btnRestar.className = "btn";
     btnRestar.style = "background:#ea7320;color:white;padding:20px;margin-left:15px";
     td4.append(btnRestar);
+
+    btnRestar.addEventListener('click', () => {
+    let current = parseInt(td4.textContent);
+    if (current > 0) {
+        td4.textContent = String(current - 1);
+        updateCartItem(this.titulo, current - 1);
+    }
+});
+
 
     const coinImg = document.createElement("img");
     coinImg.src = "images/coins.png";
@@ -88,10 +104,47 @@ document.addEventListener("DOMContentLoaded", () => {
     coinImg2.alt = "Moneda";
     coinImg2.className = "icono-moneda";
 
+
+    btnSumar.addEventListener('click', () => {
+        const quantity = parseInt(td4.textContent);
+        if (quantity > 0) {
+            updateCartItem(this.titulo, quantity);
+            Toastify({
+                text: `${this.titulo} agregado al carrito`,
+                duration: 3000,
+                gravity: "top",
+                position: "right",
+                backgroundColor: "linear-gradient(to right, #00b09b, #96c93d)"
+            }).showToast();
+        }
+    });
+
     td2.appendChild(coinImg2);
 
-    carritoContent.appendChild(item);
+    const updateCartItem = (title, quantity) => {
+        const cart = JSON.parse(localStorage.getItem('cart')) || {};
+
+        if (quantity > 0) {
+            cart[title] = {
+                titulo: this.titulo,
+                precio: this.precio,
+                imagen: this.imagen,
+                tipo: this.tipo,
+                cantidad: quantity
+            };
+        } else {
+            delete cart[title];
+        }
+        localStorage.setItem('cart', JSON.stringify(cart));
+    };
+
+
+
+
+  carritoContent.appendChild(item);
+
+
   });
 
-  totalAmount.textContent = total;
+  totalAmount.textContent += total;
 });
