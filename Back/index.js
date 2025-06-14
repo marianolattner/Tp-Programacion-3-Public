@@ -4,6 +4,11 @@ const app = express();
 const dotenv = require("dotenv");
 dotenv.config();
 
+//cors
+
+const cors = require('cors');
+app.use(cors({origin: process.env.FRONT_HOST }));
+
 //bodyparser
 const bodyParser = require("body-parser");
 app.use(bodyParser.json());
