@@ -13,6 +13,23 @@ toggleBtn.addEventListener('click', function () {
     navBar.classList.toggle('active');
 });
 
+
+var productos = [];
+
+
+const respuesta = await fetch("http://localhost:3000/productos");
+const datos = await respuesta.json();
+
+function getElements(){
+    datos.forEach(element => {
+        productos.push(new Producto(element.nombre,element.precio,element.img,element.tipo));
+    });
+}
+getElements()
+console.log(productos)
+
+
+/*
 const productos = [
     new Producto("Poción de maná", 50, "images/pocion_mana.webp", "item"),
     new Producto("Poción de vida", 50, "images/pocion_vida.webp", "item"),
@@ -46,6 +63,7 @@ const productos = [
     new Producto("PinguGaren", 5000, "images/pingu_garen.jpg", "skin"),
     new Producto("Lee sin goleador", 5000, "images/lee_sin_goleador.jpg", "skin")
 ];
+*/
 
 const contenedor = document.getElementById('productos-contenedor');
 
@@ -149,3 +167,4 @@ document.getElementById('boton-logo').addEventListener('click', function () {
 });
 
 aplicarFiltrosYOrdenamiento();
+
