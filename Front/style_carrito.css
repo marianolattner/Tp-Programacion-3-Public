@@ -9,6 +9,7 @@ html {
 }
 #productos-contenedor{
     overflow-y: scroll;
+
 }
 #header-products {
   background-color: #1f2937;
@@ -137,22 +138,8 @@ html {
   width: 24px;
   height: 24px;
 }
-td{
-    width: 1%;
-}
 
-.tdCantidad p{
-  float: left;
-}
 
-.tdCantidad button{
-    margin-left: 21px;
-    width: 100px;
-}
-
-.tdPrecio {
-  width: 1%;
-}
 
 
 .ball {
@@ -160,7 +147,14 @@ td{
   height: 7vh;
   aspect-ratio: 1 / 1;
   margin-left: 15px;
+  float:left;
 }
 
+.tdNombre{
+  text-align: center;
+}
 
-
+table td{
+  width: 150px;
+  font-size: 28px;
+}
