@@ -16,8 +16,20 @@
   <body>
     <main id="main-products">
       <header id="header-products">
-        <img src="images/logo.png" alt="Logo de la aplicación" id="logo" />
+        <button id="boton-logo" onclick="btnClear()">
+          <a href="index.html">
+            <img src="images/logo.png" alt="Logo de la aplicación" id="logo" />
+          </a>
+        </button>
+
         <h1>Tienda Bronce IV</h1>
+
+        <script>
+          function btnClear() {
+            localStorage.clear();
+          }
+        </script>
+
         <p class="alumnos">Alumnos: Mariano Lattner y Agustín Aquino</p>
       </header>
       <nav id="nav-bar-container">
@@ -30,7 +42,12 @@
 
       <div id="productos-contenedor">
         <div class="navegacion-productos">
-          <button class="btn-navegacion anterior" onclick="window.location.href='/front/items.html';">Anterior</button>
+          <button
+            class="btn-navegacion anterior"
+            onclick="window.location.href='/front/items.html';"
+          >
+            Anterior
+          </button>
         </div>
         <div class="table-responsive-sm">
           <table class="table table-bordered" id="table">
@@ -44,16 +61,19 @@
             </thead>
           </table>
         </div>
-        
-        
-         <div class="btn-terminarCompra">
-          <button class="btn btn-success" onclick="window.location.href='ticket.html'">Terminar compra</button>
-         </div>
-         <div class="total">
+
+        <div class="btn-terminarCompra">
+          <button
+            class="btn btn-success"
+            onclick="window.location.href='ticket.html'"
+          >
+            Terminar compra
+          </button>
+        </div>
+        <div class="total">
           <h2 id="total-amount">TOTAL:</h2>
-         </div>
+        </div>
       </div>
-      
     </main>
     <script type="module" src="Carrito.js"></script>
   </body>
