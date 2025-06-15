@@ -7,8 +7,19 @@ class ProductoController {
    * @param {response} res
    */
   static async traerTodos(req, res) {
-    const productos = await ProductoModel.findAll();
-    res.send(productos);
+    const {page = 0,size = 10} = req.query;
+    let options = {
+      limit : +size,
+      offset : (+page) * (+size)
+    }
+    const {count, rows} = await ProductoModel.findAndCountAll(options);
+    res.send({
+      status:'success',
+      total:count,
+      categories:rows
+    })
+    //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
+    //res.send(productos);
   }
 
   /**
