@@ -14,9 +14,17 @@
 <body>
     <main id="main-ticket">
         <header id="header-products">
-            <button id="boton-logo" onclick="window.location.href='items.html'">
-                <img src="images/logo.png" alt="Logo de la aplicación" id="logo">
+            <button id="boton-logo" onclick="btnClear()">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="Logo de la aplicación" id="logo">
+                </a>
+
             </button>
+            <script>
+                function btnClear(){
+                    localStorage.clear();
+                }
+            </script>
             <h1>Tienda Bronce IV</h1>
             <p class="alumnos">Alumnos: Mariano Lattner y Agustín Aquino</p>
         </header>
