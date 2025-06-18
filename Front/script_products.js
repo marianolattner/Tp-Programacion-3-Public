@@ -26,6 +26,7 @@ btnAnterior.addEventListener('click', () => {
     } else {
         paginaActual -= 1;
         cargarProductos(paginaActual, productosPorPagina);
+        actualizarIndicadorPagina();
     }
 })
 
@@ -36,11 +37,11 @@ btnSiguiente.addEventListener('click', () => {
     if (((paginaActual + 1) * productosPorPagina) >= totalProductos) {
         let parm = { 'title': 'No puede avanzar mas', 'icon': 'error' };
         btnSweetAlert(parm);
-        //alert('No puede avanzar mas');
     } else {
         console.log(productosPorPagina)
         paginaActual += 1;
         cargarProductos(paginaActual, productosPorPagina);
+        actualizarIndicadorPagina();
     }
 });
 
@@ -51,6 +52,10 @@ var productos = [];
 
 var totalProductos = 0;
 
+function actualizarIndicadorPagina() {
+    const indicador = document.getElementById('indicador-pagina');
+    indicador.textContent = `Página ${paginaActual + 1}`; // +1 porque empieza en 0
+}
 
 async function cargarProductos(pagina = 0, size = productosPorPagina) {
     try {
@@ -73,7 +78,9 @@ async function cargarProductos(pagina = 0, size = productosPorPagina) {
     }
 }
 
-cargarProductos(paginaActual)
+cargarProductos(paginaActual).then(() => {
+    actualizarIndicadorPagina();
+});
 
 
 const contenedor = document.getElementById('productos-contenedor');
