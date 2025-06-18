@@ -11,6 +11,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let total = 0;
 
+    function updateTotal() {
+        const carrito = JSON.parse(localStorage.getItem("cart")) || {};
+        let total = 0;
+
+        for (const item of Object.values(carrito)) {
+            total += item.precio * item.cantidad;
+        }
+
+        document.getElementById("total-amount").textContent = `TOTAL: ${total}`;
+        return total;
+    }
+
     Object.values(cart).forEach((producto) => {
         const { titulo, precio, cantidad, imagen, tipo } = producto;
         const subtotal = precio * cantidad;
@@ -56,7 +68,6 @@ document.addEventListener("DOMContentLoaded", () => {
         p.textContent = cantidad;
         td4.appendChild(p);
 
-        // Botón menos primero (1)
         const btnRestar = document.createElement("button");
         btnRestar.textContent = "-";
         btnRestar.className = "btn";
@@ -64,7 +75,6 @@ document.addEventListener("DOMContentLoaded", () => {
             "background:#ea7320;color:white;padding:20px;margin-right:10px;";
         td4.appendChild(btnRestar);
 
-        // Botón más después (2)
         const btnSumar = document.createElement("button");
         btnSumar.textContent = "+";
         btnSumar.className = "btn btn-contador btn-plus";
@@ -90,6 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
             current += 1;
             p.textContent = current;
             updateCartItem(titulo, current);
+            updateTotal();
             Toastify({
                 text: `${titulo} agregado al carrito`,
                 duration: 3000,
@@ -105,6 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 current -= 1;
                 p.textContent = current;
                 updateCartItem(titulo, current);
+                updateTotal();
             }
         });
 
@@ -127,5 +139,5 @@ document.addEventListener("DOMContentLoaded", () => {
         carritoContent.appendChild(item);
     });
 
-    totalAmount.textContent = "TOTAL: " + total;
+    updateTotal();
 });
