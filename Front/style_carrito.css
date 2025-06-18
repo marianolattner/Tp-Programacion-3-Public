@@ -1,17 +1,20 @@
 html {
   overflow-y: hidden;
 }
+
 #main-products {
   display: grid;
   grid-template-rows: 100px auto;
   grid-template-columns: 200px 1fr;
   height: 100vh;
 }
-#productos-contenedor{
-    display: grid;
-    overflow-y: scroll;
+
+#productos-contenedor {
+  display: grid;
+  overflow-y: scroll;
 
 }
+
 #header-products {
   background-color: #1f2937;
   grid-row: 1;
@@ -36,32 +39,33 @@ html {
   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
   position: relative;
 }
+
 .navegacion-productos {
-    position: sticky;
-    top: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    background-color: #f0f0f0;
-    padding: 10px 0;
-    z-index: 1;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  background-color: #f0f0f0;
+  padding: 10px 0;
+  z-index: 1;
 }
 
 .btn-navegacion {
-    text-decoration: none;
-    background-color: #3b82f6;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+  text-decoration: none;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .btn-navegacion:hover {
-    background-color: #2563eb;
-    transform: scale(1.05);
+  background-color: #2563eb;
+  transform: scale(1.05);
 }
 
 #header-products h1 {
@@ -148,27 +152,50 @@ html {
   height: 7vh;
   aspect-ratio: 1 / 1;
   margin-left: 15px;
-  float:left;
+  float: left;
 }
 
-.tdNombre{
+.tdNombre {
   text-align: center;
 }
 
-table td{
+table td {
   width: 150px;
   font-size: 28px;
 }
 
-.btn-terminarCompra{
+.btn-terminarCompra {
   grid-row: 6;
 }
 
-.btn-terminarCompra button{
+.btn-terminarCompra button {
   width: 100%;
   padding: 25px;
 }
 
-.total{
+.total {
   grid-row: 5;
+}
+
+#boton-logo {
+  background-color: #1f2937;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+#boton-logo a {
+  display: inline-block;
+}
+
+#logo {
+  width: 90px;
+  height: auto;
+  margin-right: 15px;
+  transition: transform 0.2s ease;
+}
+
+#boton-logo:hover #logo {
+  transform: scale(1.05);
 }
