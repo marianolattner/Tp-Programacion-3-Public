@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     const carritoContent = document.getElementById("productos-contenedor");
     const totalAmount = document.getElementById("total-amount");
-
     const cart = JSON.parse(localStorage.getItem("cart")) || {};
 
     if (Object.keys(cart).length === 0) {
@@ -11,30 +10,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let total = 0;
 
-    function updateTotal() {
-        const carrito = JSON.parse(localStorage.getItem("cart")) || {};
-        let total = 0;
+    function updateAllTotals() {
+        total = 0;
+        const rows = document.querySelectorAll("tbody tr");
 
-        for (const item of Object.values(carrito)) {
-            total += item.precio * item.cantidad;
-        }
+        rows.forEach(tr => {
+            const nombre = tr.querySelector(".tdNombre").textContent.trim();
+            const producto = cart[nombre];
+            let precio = 0;
 
-        document.getElementById("total-amount").textContent = `TOTAL: ${total}`;
-        return total;
-    }
+            if (producto) {
+                precio = producto.precio;
+            }
+
+            const cantidad = parseInt(tr.querySelector(".tdCantidad p").textContent);
+            const subtotal = precio * cantidad;
+
+            tr.querySelector(".tdTotal").firstChild.textContent = subtotal;
+            total += subtotal;
+        });
+
+        totalAmount.textContent = "TOTAL: " + total;
+    };
 
     Object.values(cart).forEach((producto) => {
-        const { titulo, precio, cantidad, imagen, tipo } = producto;
+        const { titulo, precio, cantidad, imagen } = producto;
         const subtotal = precio * cantidad;
         total += subtotal;
 
         const item = document.getElementById("table");
-
         const tbody = document.createElement("tbody");
         item.appendChild(tbody);
 
         const tr = document.createElement("tr");
-
         tbody.appendChild(tr);
 
         const td = document.createElement("td");
@@ -49,16 +57,19 @@ document.addEventListener("DOMContentLoaded", () => {
         td.append(img);
 
         const td3 = document.createElement("td");
-        td3.textContent = subtotal;
         td3.className = "tdTotal";
         td3.style = "width:50px;text-align:center;";
-        tr.appendChild(td3);
+
+        const subtotalText = document.createTextNode(subtotal);
+        td3.appendChild(subtotalText);
 
         const coinImg = document.createElement("img");
         coinImg.src = "images/coins.png";
         coinImg.alt = "Moneda";
         coinImg.className = "icono-moneda";
         td3.appendChild(coinImg);
+
+        tr.appendChild(td3);
 
         const td4 = document.createElement("td");
         td4.className = "tdCantidad";
@@ -71,8 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const btnRestar = document.createElement("button");
         btnRestar.textContent = "-";
         btnRestar.className = "btn";
-        btnRestar.style =
-            "background:#ea7320;color:white;padding:20px;margin-right:10px;";
+        btnRestar.style = "background:#ea7320;color:white;padding:20px;margin-right:10px;";
         td4.appendChild(btnRestar);
 
         const btnSumar = document.createElement("button");
@@ -95,12 +105,14 @@ document.addEventListener("DOMContentLoaded", () => {
         coinImg2.className = "icono-moneda";
         td2.appendChild(coinImg2);
 
-        btnSumar.addEventListener("click", () => {
+        btnSumar.addEventListener("click", function () {
             let current = parseInt(p.textContent);
             current += 1;
             p.textContent = current;
-            updateCartItem(titulo, current);
-            updateTotal();
+            cart[titulo].cantidad = current;
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateAllTotals();
+
             Toastify({
                 text: `${titulo} agregado al carrito`,
                 duration: 3000,
@@ -110,34 +122,22 @@ document.addEventListener("DOMContentLoaded", () => {
             }).showToast();
         });
 
-        btnRestar.addEventListener("click", () => {
+        btnRestar.addEventListener("click", function () {
             let current = parseInt(p.textContent);
-            if (current > 0) {
+            if (current > 1) {
                 current -= 1;
                 p.textContent = current;
-                updateCartItem(titulo, current);
-                updateTotal();
+                cart[titulo].cantidad = current;
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateAllTotals();
+            } else if (current === 1) {
+                delete cart[titulo];
+                localStorage.setItem("cart", JSON.stringify(cart));
+                tr.remove();
+                updateAllTotals();
             }
         });
-
-        const updateCartItem = (title, quantity) => {
-            const cart = JSON.parse(localStorage.getItem("cart")) || {};
-            if (quantity > 0) {
-                cart[title] = {
-                    titulo: title,
-                    precio: precio,
-                    imagen: imagen,
-                    tipo: tipo,
-                    cantidad: quantity,
-                };
-            } else {
-                delete cart[title];
-            }
-            localStorage.setItem("cart", JSON.stringify(cart));
-        };
-
-        carritoContent.appendChild(item);
     });
 
-    updateTotal();
+    updateAllTotals();
 });
