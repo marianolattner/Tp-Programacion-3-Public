@@ -18,8 +18,8 @@ ProductoModel.belongsToMany(VentaModel, { through: productosVendidos });
 VentaModel.belongsToMany(ProductoModel, { through: productosVendidos });
 
 
-//ProductoModel.sync({ alter: true });
-//VentaModel.sync({ alter: true });
-//sequelize.sync({ force: true });
+// ProductoModel.sync({ alter: true });
+// VentaModel.sync({ alter: true });
+// sequelize.sync({ force: true });
 
-module.exports = { ProductoModel,VentaModel };
+module.exports = { ProductoModel, VentaModel };

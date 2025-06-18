@@ -11,7 +11,7 @@
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 
     <link rel="stylesheet" href="style_products.css">
-    
+
 </head>
 
 <body>
@@ -24,7 +24,7 @@
 
             </button>
             <script>
-                function btnClear(){
+                function btnClear() {
                     localStorage.clear();
                 }
             </script>
@@ -45,16 +45,17 @@
                     <a href="carrito.html">Ir al carrito</a>
                 </button>
 
-                <button id="btnAnterior">ATRAS</button>
-                <button id="btnSiguiente">SIGUIENTE</button>
             </div>
 
         </nav>
 
         <div id="productos-contenedor">
-            <div class="navegacion-productos">
-            </div>
             <!-- Acá van a ir los productos -->
+        </div>
+        <div class="paginacion">
+            <button id="anterior">Anterior</button>
+            <span id="indicador-pagina">Página 1</span>
+            <button id="siguiente">Siguiente</button>
         </div>
 
 

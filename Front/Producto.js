@@ -4,7 +4,7 @@ export class Producto {
         this.precio = precio;
         this.imagen = imagen;
         this.tipo = tipo;
-        this.cantidad = cantidad
+        this.cantidad = cantidad;
     }
 
     createHtmlElement() {
@@ -59,14 +59,12 @@ export class Producto {
             let current = parseInt(contador.textContent);
             if (current > 0) {
                 contador.textContent = String(current - 1);
-                updateCartItem(this.titulo, current - 1);
             }
         });
 
         contadorCont.appendChild(btnMinus);
         contadorCont.appendChild(contador);
         contadorCont.appendChild(btnPlus);
-
         div.appendChild(contadorCont);
 
         const btnCarrito = document.createElement('button');
@@ -77,6 +75,7 @@ export class Producto {
             const quantity = parseInt(contador.textContent);
             if (quantity > 0) {
                 updateCartItem(this.titulo, quantity);
+
                 Toastify({
                     text: `${this.titulo} agregado al carrito`,
                     duration: 3000,
@@ -84,6 +83,8 @@ export class Producto {
                     position: "right",
                     backgroundColor: "linear-gradient(to right, #00b09b, #96c93d)"
                 }).showToast();
+
+                contador.textContent = '0';
             }
         });
 
@@ -91,7 +92,6 @@ export class Producto {
 
         const updateCartItem = (title, quantity) => {
             const cart = JSON.parse(localStorage.getItem('cart')) || {};
-
             if (quantity > 0) {
                 cart[title] = {
                     titulo: this.titulo,
@@ -106,15 +106,6 @@ export class Producto {
             localStorage.setItem('cart', JSON.stringify(cart));
         };
 
-
-        const savedCart = JSON.parse(localStorage.getItem('cart')) || {};
-        if (savedCart[this.titulo]) {
-            contador.textContent = savedCart[this.titulo].cantidad;
-
-        }
-
         return div;
     }
-
 }
-

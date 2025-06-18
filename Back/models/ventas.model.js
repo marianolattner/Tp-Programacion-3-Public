@@ -12,16 +12,16 @@ const Venta = sequelize.define("ventas", {
     type: DataTypes.STRING,
     allowNull: false,
   },
-  fecha:{
-    type:DataTypes.DATE,
-    allowNull:false,
+  fecha: {
+    type: DataTypes.DATE,
+    allowNull: false,
   },
-  precioTotal:{
-    type:DataTypes.INTEGER,
-    allowNull:false
+  precioTotal: {
+    type: DataTypes.INTEGER,
+    allowNull: false
   }
 });
 
-//Venta.sync({ force: true });
+// Venta.sync({ force: true });
 
 module.exports = Venta;

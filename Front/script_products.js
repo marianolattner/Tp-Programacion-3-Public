@@ -1,5 +1,5 @@
 import { Producto } from './Producto.js';
-import  {btnSweetAlert}  from './functions.js';
+import { btnSweetAlert } from './functions.js';
 
 
 var paginaActual = 0;
@@ -11,35 +11,36 @@ let tipoFiltroActual = 'todos';
 
 const toggleBtn = document.getElementById('menu-toggle');
 const navBar = document.getElementById('nav-bar-container');
-const btnSiguiente = document.getElementById('btnSiguiente');
+const btnSiguiente = document.getElementById('siguiente');
+const btnAnterior = document.getElementById('anterior');
 
 toggleBtn.addEventListener('click', function () {
     navBar.classList.toggle('active');
 });
 
-btnAnterior.addEventListener('click',()=>{
-    let parm = {'title':'No puede retroceder','icon':'error'}
-    if(paginaActual <= 0){
+btnAnterior.addEventListener('click', () => {
+    let parm = { 'title': 'No puede retroceder', 'icon': 'error' }
+    if (paginaActual <= 0) {
         btnSweetAlert(parm);
-       // alert('No puede ir atras');
-    }else{
+        // alert('No puede ir atras');
+    } else {
         paginaActual -= 1;
-        cargarProductos(paginaActual,productosPorPagina);
+        cargarProductos(paginaActual, productosPorPagina);
     }
 })
 
 
-btnSiguiente.addEventListener('click',() => {
+btnSiguiente.addEventListener('click', () => {
     console.log(paginaActual)
 
-    if(((paginaActual + 1) * productosPorPagina) >= totalProductos){
-        let parm = {'title':'No puede avanzar mas','icon':'error'};
+    if (((paginaActual + 1) * productosPorPagina) >= totalProductos) {
+        let parm = { 'title': 'No puede avanzar mas', 'icon': 'error' };
         btnSweetAlert(parm);
         //alert('No puede avanzar mas');
-    }else{
-        console.log(productosPorPagina )
-        paginaActual+=1;
-        cargarProductos(paginaActual,productosPorPagina);
+    } else {
+        console.log(productosPorPagina)
+        paginaActual += 1;
+        cargarProductos(paginaActual, productosPorPagina);
     }
 });
 
@@ -177,4 +178,3 @@ document.getElementById('boton-logo').addEventListener('click', function () {
 });
 
 aplicarFiltrosYOrdenamiento();
-

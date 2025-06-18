@@ -8,27 +8,27 @@ const Producto = sequelize.define("Producto", {
     autoIncrement: true,
     allowNull: false,
   },
-  nombre:{
-    type:DataTypes.STRING,
-    allowNull:false,
+  nombre: {
+    type: DataTypes.STRING,
+    allowNull: false,
   },
-  img:{
-    type:DataTypes.STRING,
-    allowNull:false,
+  img: {
+    type: DataTypes.STRING,
+    allowNull: false,
   },
   precio: {
     type: DataTypes.STRING,
     allowNull: false,
-    autoIncrement:false,
+    autoIncrement: false,
   },
-  cantidad:{
-    type:DataTypes.INTEGER,
-    allowNull:false,
+  cantidad: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
   }
 
 });
 
 
-//Producto.sync({alter:true});
+// Producto.sync({alter:true});
 
 module.exports = Producto;

@@ -111,16 +111,6 @@ body {
     align-items: start;
 }
 
-.navegacion-productos {
-    position: sticky;
-    top: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    background-color: #f0f0f0;
-    padding: 10px 0;
-    z-index: 1;
-}
 
 .btn-navegacion {
     background-color: #3b82f6;
@@ -225,7 +215,13 @@ body {
     transition: background-color 0.3s ease, transform 0.2s ease;
     width: 100%;
     margin-top: auto;
+
     /* Empuja el botón hacia abajo */
+}
+
+.btn-filtro a {
+    color: white;
+    text-decoration: none;
 }
 
 .btn-carrito:hover {
@@ -284,6 +280,46 @@ body {
     margin: 0;
     padding: 5px 0;
 }
+
+
+.paginacion {
+    grid-column: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 7px;
+    background-color: #f0f0f0;
+}
+
+.paginacion button {
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.paginacion button:hover {
+    background-color: #2563eb;
+    transform: scale(1.05);
+}
+
+.paginacion button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#indicador-pagina {
+    font-weight: bold;
+    min-width: 100px;
+    text-align: center;
+}
+
 
 @media (max-width: 1050px) {
     #productos-contenedor {
