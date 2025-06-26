@@ -7,7 +7,7 @@ dotenv.config();
 //cors
 
 const cors = require('cors');
-app.use(cors({origin: process.env.FRONT_HOST }));
+app.use(cors({ origin: process.env.FRONT_HOST }));
 
 //bodyparser
 const bodyParser = require("body-parser");
@@ -19,11 +19,11 @@ const productoRouter = require("./routes/productos.routes");
 const ventaRouter = require("./routes/ventas.routes");
 const usuarioRouter = require("./routes/usuarios.routes");
 
+
 // Utilizo los enrutadores
 app.use("/ventas", ventaRouter);
 app.use("/productos", productoRouter);
 app.use("/usuarios", usuarioRouter);
-
 
 //Relaciones
 

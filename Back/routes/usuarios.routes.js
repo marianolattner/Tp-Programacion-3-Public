@@ -13,6 +13,8 @@ router.put("/:id", UsuarioController.modificar);
 
 router.delete("/:id", UsuarioController.eliminar);
 
+router.post("/login", UsuarioController.login);
+
 module.exports = router;
 
 

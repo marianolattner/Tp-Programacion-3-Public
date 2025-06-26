@@ -12,13 +12,13 @@ const Usuario = sequelize.define("usuarios", {
     type: DataTypes.STRING,
     allowNull: false,
   },
-  password:{
+  password: {
     type: DataTypes.STRING,
     allowNull: false
   }
 });
 
-//Usuario.sync({ force: true });
+// Usuario.sync({ force: true });
 
 module.exports = Usuario;
 
