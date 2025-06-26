@@ -2,7 +2,7 @@ const { response, request } = require("express");
 const bcrypt = require("bcrypt");
 const UsuarioModel = require("../models/usuarios.model");
 
-
+ 
 class UsuarioController {
   /**
    * @param {request} req
