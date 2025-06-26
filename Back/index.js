@@ -17,11 +17,12 @@ app.use(bodyParser.json());
 // traer enrutadores
 const productoRouter = require("./routes/productos.routes");
 const ventaRouter = require("./routes/ventas.routes");
- 
+const usuarioRouter = require("./routes/usuarios.routes");
 
 // Utilizo los enrutadores
 app.use("/ventas", ventaRouter);
 app.use("/productos", productoRouter);
+app.use("/usuarios", usuarioRouter);
 
 
 //Relaciones
