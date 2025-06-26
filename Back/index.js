@@ -11,7 +11,7 @@ app.use("/images", express.static(path.join(__dirname, "images")));
 
 app.get("/admin/dashboard", async (req, res) => {
   try {
-    const products = await Producto.findAll(); // Ajustá esto si usás otro modelo
+    const products = await Producto.findAll();
     res.render("dashboard", { products });
   } catch (error) {
     res.status(500).send("Error al cargar el dashboard");
