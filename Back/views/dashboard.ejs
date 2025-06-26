@@ -176,15 +176,30 @@
             background-color: #dc2626;
         }
 
+        #boton-logo {
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform var(--transition-speed, 0.3s) ease;
+            padding: 0;
+            margin: 0;
+        }
+
+        #boton-logo:hover {
+            transform: scale(1.05);
+        }
+
         #logo {
-            width: 90px;
-            height: auto;
+            height: 60px;
+            width: auto;
             transition: transform 0.2s ease;
         }
 
-        #boton-logo:hover #logo {
-            transform: scale(1.05);
+        .icono-moneda {
+            width: 24px;
+            height: 24px;
         }
+
 
         @media (max-width: 1050px) {
             #productos-contenedor {
@@ -240,28 +255,38 @@
 
     <div id="productos-contenedor">
         <% products.forEach(product=> { %>
-            <div class="tarjeta-producto">
-                <img src="/images/<%= product.imagen %>" alt="<%= product.nombre %>" class="producto-img">
-                <h3>
-                    <%= product.nombre %>
-                </h3>
-                <div class="precio-container">
-                    <span>$<%= product.precio %></span>
-                </div>
+            <% let src='' ; if (product.img.startsWith('http')) { src=product.img; } else if
+                (product.img.startsWith('images/')) { src='/' + product.img; } else { src='/images/' + product.img; } %>
 
-                <div class="product-actions">
-                    <a href="/admin/products/edit/<%= product.id %>" class="btn-edit">
-                        <i class="bi bi-pencil"></i> Editar
-                    </a>
-                    <form action="/admin/products/delete/<%= product.id %>" method="POST" style="display: inline;">
-                        <button type="submit" class="btn-delete" onclick="return confirm('¿Eliminar este producto?')">
-                            <i class="bi bi-trash"></i> Eliminar
-                        </button>
-                    </form>
+                <div class="tarjeta-producto">
+                    <img src="<%= src %>" alt="<%= product.nombre %>" class="producto-img">
+
+                    <h3>
+                        <%= product.nombre %>
+                    </h3>
+
+                    <div class="precio-container">
+                        <img src="/images/coins.png" alt="Moneda" class="icono-moneda">
+                        <span>
+                            <%= product.precio %>
+                        </span>
+                    </div>
+
+                    <div class="product-actions">
+                        <a href="/admin/products/edit/<%= product.id %>" class="btn-edit">
+                            <i class="bi bi-pencil"></i> Editar
+                        </a>
+                        <form action="/admin/products/delete/<%= product.id %>" method="POST" style="display: inline;">
+                            <button type="submit" class="btn-delete"
+                                onclick="return confirm('¿Eliminar este producto?')">
+                                <i class="bi bi-trash"></i> Eliminar
+                            </button>
+                        </form>
+                    </div>
                 </div>
-            </div>
-            <% }) %>
+                <% }) %>
     </div>
+
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
