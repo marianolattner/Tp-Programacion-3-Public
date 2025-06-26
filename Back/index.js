@@ -1,6 +1,23 @@
 const express = require("express");
 const app = express();
 
+const path = require("path");
+const Producto = require("./models/productos.model");
+
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+
+app.use("/images", express.static(path.join(__dirname, "images")));
+
+app.get("/admin/dashboard", async (req, res) => {
+  try {
+    const products = await Producto.findAll(); // Ajustá esto si usás otro modelo
+    res.render("dashboard", { products });
+  } catch (error) {
+    res.status(500).send("Error al cargar el dashboard");
+  }
+});
+
 const dotenv = require("dotenv");
 dotenv.config();
 

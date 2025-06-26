@@ -110,6 +110,8 @@ class UsuarioController {
     } catch (error) {
       console.error(error);
       res.status(500).send({ error: "Error en el servidor" });
+      console.error("ERROR EN LOGIN", error);
+
     }
   }
 }

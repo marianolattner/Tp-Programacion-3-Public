@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const data = await response.json();
-            window.location.href = 'admin.html';
+            window.location.href = 'http://localhost:3000/admin/dashboard';
 
         } catch (error) {
             console.error('Error:', error);
