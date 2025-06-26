@@ -14,3 +14,12 @@ router.put("/:id", UsuarioController.modificar);
 router.delete("/:id", UsuarioController.eliminar);
 
 module.exports = router;
+
+
+
+
+
+
+
+
+
