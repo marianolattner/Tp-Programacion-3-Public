@@ -77,18 +77,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const p = document.createElement("p");
         p.textContent = cantidad;
+        p.style = "float:left;";
         td4.appendChild(p);
 
         const btnRestar = document.createElement("button");
         btnRestar.textContent = "-";
         btnRestar.className = "btn";
-        btnRestar.style = "background:#ea7320;color:white;padding:20px;margin-right:10px;";
+        btnRestar.style = "background:#ea7320;color:white;padding:20px 35px;margin-right:10px;";
         td4.appendChild(btnRestar);
 
         const btnSumar = document.createElement("button");
         btnSumar.textContent = "+";
         btnSumar.className = "btn btn-contador btn-plus";
-        btnSumar.style = "background:#ea7320;color:white;padding:20px;";
+        btnSumar.style = "background:#ea7320;color:white;padding:20px 35px;";
         td4.appendChild(btnSumar);
 
         tr.appendChild(td4);
