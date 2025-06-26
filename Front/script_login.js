@@ -1,8 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Autocompleta credenciales
-    document.getElementById('username').value = 'admin';
-    document.getElementById('password').value = 'admin123';
-
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -38,4 +34,10 @@ document.addEventListener('DOMContentLoaded', () => {
             errorElement.textContent = error.message;
         }
     });
+});
+
+// Autocompleta credenciales al apretar el boton
+document.getElementById('quick-login').addEventListener('click', () => {
+    document.getElementById('username').value = 'admin';
+    document.getElementById('password').value = 'admin123';
 });

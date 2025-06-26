@@ -212,6 +212,28 @@
 }
 
 
+
+.btn-quick-login {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.9rem;
+    background-color: transparent;
+    border: 2px dashed var(--btn-primary-color);
+    color: var(--btn-primary-color);
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.btn-quick-login:hover {
+    background-color: var(--btn-primary-color);
+    color: white;
+    transform: scale(1.02);
+}
+
+
 @media (max-width: 768px) {
     #header-products {
         flex-direction: column;
@@ -242,6 +264,8 @@
         transform: none;
     }
 }
+
+
 
 @media (max-width: 480px) {
     #loginForm {
