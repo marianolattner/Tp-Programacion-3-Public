@@ -201,15 +201,44 @@
         }
 
 
+
         @media (max-width: 1050px) {
             #productos-contenedor {
                 grid-template-columns: repeat(3, 1fr);
             }
         }
 
-        @media (max-width: 750px) {
-            #productos-contenedor {
-                grid-template-columns: repeat(2, 1fr);
+        @media (max-width: 768px) {
+            #header-products {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px;
+                text-align: center;
+            }
+
+            #header-products h1 {
+                font-size: 20px;
+            }
+
+            .alumnos {
+                font-size: 12px;
+            }
+
+            #mode-toggler {
+                margin: 0;
+            }
+
+            .admin-actions {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                padding: 15px;
+            }
+
+            .btn-admin {
+                width: 90%;
+                justify-content: center;
+                text-align: center;
             }
         }
 
