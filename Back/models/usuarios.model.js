@@ -21,3 +21,4 @@ const Usuario = sequelize.define("usuarios", {
 //Usuario.sync({ force: true });
 
 module.exports = Usuario;
+
