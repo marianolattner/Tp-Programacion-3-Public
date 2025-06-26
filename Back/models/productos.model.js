@@ -24,11 +24,16 @@ const Producto = sequelize.define("Producto", {
   cantidad: {
     type: DataTypes.INTEGER,
     allowNull: false,
+  },
+  disponible:{
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: true
   }
 
 });
 
 
-// Producto.sync({alter:true});
+//Producto.sync({alter:true});
 
 module.exports = Producto;
