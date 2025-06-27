@@ -13,6 +13,10 @@ router.get("/precioAsc", ProductoController.traerTodosPrecioAsc);
 
 router.get("/precioDesc", ProductoController.traerTodosPrecioDesc);
 
+router.get("/traerTodosItems", ProductoController.traerTodosItems);
+
+router.get("/traerTodosSkins", ProductoController.traerTodosSkins);
+
 router.get("/:id", ProductoController.traerPorId);
 
 router.post("/", upload.single("img"), ProductoController.crear);
