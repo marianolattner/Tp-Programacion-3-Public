@@ -5,6 +5,10 @@ const ProductoController = require("../controllers/productos.controller");
 
 router.get("/", ProductoController.traerTodos);
 
+router.get("/asc", ProductoController.traerTodosAsc);
+
+router.get("/desc", ProductoController.traerTodosDesc);
+
 router.get("/:id", ProductoController.traerPorId);
 
 router.post("/", ProductoController.crear);
