@@ -42,6 +42,7 @@ body {
     grid-template-rows: 100px auto;
     grid-template-columns: 200px 1fr;
     height: 100vh;
+    overflow: hidden;
 }
 
 #nav-bar-container {
@@ -128,32 +129,22 @@ body {
     transform: scale(1.1);
 }
 
-#productos-contenedor {
+#scroll-wrapper {
     grid-row: 2;
     grid-column: 2;
-    background-color: var(--bg-color);
-    padding: 20px;
-    overflow-y: scroll;
+    overflow-y: auto;
+    height: calc(100vh - 100px);
+    display: flex;
+    flex-direction: column;
+}
+
+#productos-contenedor {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
-    align-items: start;
-}
-
-.btn-navegacion {
-    background-color: var(--btn-primary-color);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.btn-navegacion:hover {
-    background-color: var(--btn-primary-hover);
-    transform: scale(1.05);
+    padding: 20px;
+    flex-grow: 1;
+    background-color: var(--bg-color);
 }
 
 .tarjeta-producto {
@@ -162,14 +153,10 @@ body {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     padding: 12px 10px;
     text-align: center;
-    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
-    transition: transform 0.3s ease;
     display: flex;
     flex-direction: column;
     height: 100%;
     min-height: 370px;
-    box-sizing: border-box;
-    position: relative;
     justify-content: space-between;
 }
 
@@ -190,7 +177,8 @@ body {
     justify-content: center;
     align-items: center;
     gap: 10px;
-    margin-top: 10px;
+    margin: 0;
+    padding: 5px 0;
 }
 
 .btn-contador {
@@ -240,19 +228,17 @@ body {
     padding: 10px 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
     width: 100%;
-    margin-top: auto;
-}
-
-.btn-filtro a {
-    color: white;
-    text-decoration: none;
 }
 
 .btn-carrito:hover {
     background-color: #16a34a;
     transform: scale(1.03);
+}
+
+.btn-filtro a {
+    color: white;
+    text-decoration: none;
 }
 
 .btn-filtro {
@@ -261,7 +247,6 @@ body {
     padding: 10px 12px;
     background-color: var(--btn-primary-color);
     color: white;
-    text-decoration: none;
     border: none;
     border-radius: 8px;
     font-weight: bold;
@@ -279,7 +264,6 @@ body {
 
 .btn-filtro.activo {
     background-color: var(--btn-active-color);
-    color: #ffffff;
     font-weight: 900;
     box-shadow: 0 0 12px var(--btn-primary-hover);
     transform: scale(1.08);
@@ -291,24 +275,19 @@ body {
     margin-top: 10px;
 }
 
-.contador-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
-    padding: 5px 0;
-}
-
 .paginacion {
-    grid-column: 2;
+    position: sticky;
+    bottom: 0;
+    background-color: var(--bg-color);
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 20px;
-    padding: 7px;
-    background-color: var(--bg-color);
+    padding: 12px;
+    border-top: 1px solid #ccc;
+    z-index: 10;
 }
+
 
 .paginacion button {
     background-color: var(--btn-primary-color);
@@ -329,7 +308,6 @@ body {
 .paginacion button:disabled {
     background-color: #9ca3af;
     cursor: not-allowed;
-    transform: none;
 }
 
 #indicador-pagina {
@@ -343,7 +321,6 @@ body {
     border: none;
     cursor: pointer;
     padding: 0;
-    margin: 0;
 }
 
 #boton-logo a {
