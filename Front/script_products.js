@@ -130,4 +130,23 @@ document.getElementById('boton-logo').addEventListener('click', function () {
     localStorage.removeItem('cart');
 });
 
+<<<<<<< HEAD
 cargarProductos(paginaActual, productosPorPagina);
+=======
+document.getElementById('boton-carrito').addEventListener('click', () => {
+    const carrito = JSON.parse(localStorage.getItem('cart')) || {};
+
+    if (Object.keys(carrito).length === 0) {
+        Swal.fire({
+            icon: 'info',
+            title: 'Carrito vacío',
+            text: '¡Agregá al menos un producto antes de continuar!',
+            confirmButtonColor: '#3b82f6'
+        });
+    } else {
+        window.location.href = 'carrito.html';
+    }
+});
+
+aplicarFiltrosYOrdenamiento();
+>>>>>>> 7bedc877c20751d592c8fe1afb73f5e9f2abb1d3

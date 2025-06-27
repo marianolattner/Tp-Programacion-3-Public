@@ -12,7 +12,7 @@ export class Producto {
         div.className = 'tarjeta-producto';
 
         const img = document.createElement('img');
-        img.src = this.imagen;
+        img.src = `http://localhost:3000/${this.imagen}`;
         img.alt = `Imagen de ${this.titulo}`;
         img.className = 'producto-img';
         div.appendChild(img);

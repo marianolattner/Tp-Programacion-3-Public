@@ -18,6 +18,11 @@ app.get("/admin/dashboard", async (req, res) => {
   }
 });
 
+app.get("/admin/products/add", (req, res) => {
+  res.render("agregar");
+});
+
+
 const dotenv = require("dotenv");
 dotenv.config();
 

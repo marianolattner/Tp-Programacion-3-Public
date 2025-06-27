@@ -1,16 +1,18 @@
-html{
-    
+html {
+
   cursor: url("./images/image.png") 4 4, auto;
 }
+
 :root {
   --brown-color: rgb(22, 31, 50);
-  --orange-color:#C8AA6E;
-  --gray-color:#3a3a3a;
-  overflow: hidden; 
+  --orange-color: #C8AA6E;
+  --gray-color: #3a3a3a;
+  overflow: hidden;
   display: flex;
   justify-content: center;
 }
-.video{
+
+.video {
   position: absolute;
   top: 0;
   left: 0;
@@ -20,47 +22,67 @@ html{
   z-index: -1;
 }
 
-.contenedor{
-    display: grid;
-    grid-template-rows: 2fr 2fr;
-    grid-template-columns: 500px;
-    z-index: 1;
+.contenedor {
+  display: grid;
+  grid-template-rows: 2fr 2fr;
+  grid-template-columns: 500px;
+  z-index: 1;
 }
 
-.myForm{
-    text-align: center;
-    grid-row: 2;
-    z-index: 1;
+.myForm {
+  text-align: center;
+  grid-row: 2;
+  z-index: 1;
 }
 
-.myForm label{
+.myForm label {
   font-size: 40px;
   text-shadow: black 0 -4px;
 }
 
-.myForm input{
+.myForm input {
   margin-top: 15px;
   margin-left: 75px;
-  width:70%;
+  width: 70%;
 }
 
-.myForm .btnEnviar{
-    margin-top: 35px;
-    width: 70%;
-    height: 40px;
-    background:var(--orange-color);
-    font-family:monospace;
-    font-size: 25px;
-    height: 70px;
+.myForm .btnEnviar {
+  margin-top: 35px;
+  width: 70%;
+  height: 40px;
+  background: var(--orange-color);
+  font-family: monospace;
+  font-size: 25px;
+  height: 70px;
 }
 
-.myForm .btnEnviar:hover{
-    color: white;
-    transform: scale(1.05);
-    box-shadow: 0 0 10px;
-    
-    /*background: var(--gray-color);*/
+.myForm .btnEnviar:hover {
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px;
+
+  /*background: var(--gray-color);*/
 }
 
+.admin-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: rgba(200, 170, 110, 0.9);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
 
-
+.admin-btn:hover {
+  background-color: #a67c52;
+  transform: scale(1.05);
+  box-shadow: 0 0 8px #c8aa6e;
+}
