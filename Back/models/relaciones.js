@@ -23,3 +23,4 @@ VentaModel.belongsToMany(ProductoModel, { through: productosVendidos });
 // sequelize.sync({ force: true });
 
 module.exports = { ProductoModel, VentaModel };
+
