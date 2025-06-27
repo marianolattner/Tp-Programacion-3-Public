@@ -9,13 +9,10 @@ router.get("/asc", ProductoController.traerTodosAsc);
 
 router.get("/desc", ProductoController.traerTodosDesc);
 
-<<<<<<< HEAD
 router.get("/precioAsc", ProductoController.traerTodosPrecioAsc);
 
 router.get("/precioDesc", ProductoController.traerTodosPrecioDesc);
 
-=======
->>>>>>> 7bedc877c20751d592c8fe1afb73f5e9f2abb1d3
 router.get("/:id", ProductoController.traerPorId);
 
 router.post("/", upload.single("img"), ProductoController.crear);
