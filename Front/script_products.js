@@ -130,9 +130,6 @@ document.getElementById('boton-logo').addEventListener('click', function () {
     localStorage.removeItem('cart');
 });
 
-<<<<<<< HEAD
-cargarProductos(paginaActual, productosPorPagina);
-=======
 document.getElementById('boton-carrito').addEventListener('click', () => {
     const carrito = JSON.parse(localStorage.getItem('cart')) || {};
 
@@ -149,4 +146,3 @@ document.getElementById('boton-carrito').addEventListener('click', () => {
 });
 
 aplicarFiltrosYOrdenamiento();
->>>>>>> 7bedc877c20751d592c8fe1afb73f5e9f2abb1d3
