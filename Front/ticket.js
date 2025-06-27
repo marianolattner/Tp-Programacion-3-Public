@@ -10,7 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let total = 0;
     const productos = [];
-
+    var nombre = localStorage.getItem('nombre');
+    console.log(nombre);
     // Mostrar productos en el ticket
     Object.values(cart).forEach(producto => {
         const { titulo, precio, cantidad, imagen } = producto;
@@ -45,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const ahora = new Date();
         doc.setFontSize(10);
-        doc.text(`Fecha: ${ahora.toLocaleDateString()} - Hora: ${ahora.toLocaleTimeString()}`, 105, 30, { align: 'center' });
+        doc.text(`${nombre},Fecha: ${ahora.toLocaleDateString()} - Hora: ${ahora.toLocaleTimeString()}`, 105, 30, { align: 'center' });
 
         let y = 45;
         productos.forEach(producto => {
