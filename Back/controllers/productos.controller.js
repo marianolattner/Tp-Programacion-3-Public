@@ -106,6 +106,39 @@ class ProductoController {
 
   }
 
+  static async traerTodosItems(req, res) {
+    const {page = 0,size = 10} = req.query;
+    let options = {
+      limit : +size,
+      offset : (+page) * (+size),
+      where: {disponible: 1,tipo:0},
+      order: [['precio', 'DESC']]
+    }
+    const { count, rows } = await ProductoModel.findAndCountAll(options);
+    res.send({
+      status: 'success',
+      total: count,
+      categories: rows
+    })
+
+  }
+  static async traerTodosSkins(req, res) {
+    const {page = 0,size = 10} = req.query;
+    let options = {
+      limit : +size,
+      offset : (+page) * (+size),
+      where: {disponible: 1,tipo:1},
+      order: [['precio', 'DESC']]
+    }
+    const { count, rows } = await ProductoModel.findAndCountAll(options);
+    res.send({
+      status: 'success',
+      total: count,
+      categories: rows
+    })
+
+  }
+
   /**
    * @param {request} req
    * @param {response} res
