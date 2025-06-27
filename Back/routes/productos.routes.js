@@ -9,6 +9,10 @@ router.get("/asc", ProductoController.traerTodosAsc);
 
 router.get("/desc", ProductoController.traerTodosDesc);
 
+router.get("/precioAsc", ProductoController.traerTodosPrecioAsc);
+
+router.get("/precioDesc", ProductoController.traerTodosPrecioDesc);
+
 router.get("/:id", ProductoController.traerPorId);
 
 router.post("/", ProductoController.crear);
