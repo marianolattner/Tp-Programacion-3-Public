@@ -10,7 +10,61 @@ class ProductoController {
     const { page = 0, size = 10 } = req.query;
     let options = {
       limit: +size,
-      offset: (+page) * (+size)
+      offset: (+page) * (+size),
+      where: { disponible: 1 }
+    }
+    const { count, rows } = await ProductoModel.findAndCountAll(options);
+    res.send({
+      status: 'success',
+      total: count,
+      categories: rows
+    })
+    //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
+    //res.send(productos);
+  }
+
+  static async traerTodosAsc(req, res) {
+    const { page = 0, size = 10 } = req.query;
+    let options = {
+      limit: +size,
+      offset: (+page) * (+size),
+      where: { disponible: 1 },
+      order: [['nombre', 'ASC']]
+    }
+    const { count, rows } = await ProductoModel.findAndCountAll(options);
+    res.send({
+      status: 'success',
+      total: count,
+      categories: rows
+    })
+    //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
+    //res.send(productos);
+  }
+  static async traerTodosDesc(req, res) {
+    const { page = 0, size = 10 } = req.query;
+    let options = {
+      limit: +size,
+      offset: (+page) * (+size),
+      where: { disponible: 1 },
+      order: [['nombre', 'DESC']]
+    }
+    const { count, rows } = await ProductoModel.findAndCountAll(options);
+    res.send({
+      status: 'success',
+      total: count,
+      categories: rows
+    })
+    //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
+    //res.send(productos);
+  }
+
+  static async traerTodosDesc(req, res) {
+    const { page = 0, size = 10 } = req.query;
+    let options = {
+      limit: +size,
+      offset: (+page) * (+size),
+      where: { disponible: 1 },
+      order: [['nombre', 'DESC']]
     }
     const { count, rows } = await ProductoModel.findAndCountAll(options);
     res.send({
@@ -32,25 +86,25 @@ class ProductoController {
     res.send(resultado);
   }
 
-  /**
-   * @param {request} req
-   * @param {response} res
-   */
+  // /**
+  //  * @param {request} req
+  //  * @param {response} res
+  //  */
 
 
-  static async crear(req, res) {
+  // static async crear(req, res) {
 
-    const { nombre, img, precio, cantidad } = req.body;
+  //   const { nombre, img, precio, cantidad } = req.body;
 
-    const resultado = await ProductoModel.create({
-      nombre,
-      img,
-      precio,
-      cantidad,
-    });
+  //   const resultado = await ProductoModel.create({
+  //     nombre,
+  //     img,
+  //     precio,
+  //     cantidad,
+  //   });
 
-    res.send(resultado);
-  }
+  //   res.send(resultado);
+  // }
   /**
    * @param {request} req
    * @param {response} res
@@ -105,6 +159,32 @@ class ProductoController {
       res.status(500).send('Error interno');
     }
   }
+
+  /**
+  * @param {request} req
+  * @param {response} res
+  */
+  static async crear(req, res) {
+    try {
+      const { nombre, precio, tipo, cantidad } = req.body;
+      const img = "images/" + req.file.filename;
+
+
+      const nuevo = await ProductoModel.create({
+        nombre,
+        precio,
+        tipo: tipo === "1", // booleano
+        cantidad: parseInt(cantidad),
+        img,
+      });
+
+      res.redirect("/admin/dashboard");
+    } catch (error) {
+      console.error("Error al crear producto:", error);
+      res.status(500).send("Error interno al crear el producto");
+    }
+  }
+
 }
 
 module.exports = ProductoController;
