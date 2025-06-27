@@ -37,8 +37,7 @@ class ProductoController {
       total:count,
       categories:rows
     })
-    //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
-    //res.send(productos);
+
   }
   static async traerTodosDesc(req, res) {
     const {page = 0,size = 10} = req.query;
@@ -54,8 +53,7 @@ class ProductoController {
       total:count,
       categories:rows
     })
-    //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
-    //res.send(productos);
+
   }
   
   static async traerTodosDesc(req, res) {
@@ -72,8 +70,7 @@ class ProductoController {
       total: count,
       categories: rows
     })
-    //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
-    //res.send(productos);
+
   }
 
   static async traerTodosPrecioAsc(req, res) {
@@ -82,7 +79,7 @@ class ProductoController {
       limit : +size,
       offset : (+page) * (+size),
       where: {disponible: 1},
-      order: [['precio', 'ASC']]
+      order: [['precio', 'ASC'], ['id', 'ASC']],
     }
     const { count, rows } = await ProductoModel.findAndCountAll(options);
     res.send({
@@ -90,8 +87,7 @@ class ProductoController {
       total: count,
       categories: rows
     })
-    //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
-    //res.send(productos);
+
   }
   static async traerTodosPrecioDesc(req, res) {
     const {page = 0,size = 10} = req.query;
@@ -107,8 +103,7 @@ class ProductoController {
       total: count,
       categories: rows
     })
-    //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
-    //res.send(productos);
+
   }
 
   /**
@@ -121,25 +116,7 @@ class ProductoController {
     res.send(resultado);
   }
 
-  // /**
-  //  * @param {request} req
-  //  * @param {response} res
-  //  */
 
-
-  // static async crear(req, res) {
-
-  //   const { nombre, img, precio, cantidad } = req.body;
-
-  //   const resultado = await ProductoModel.create({
-  //     nombre,
-  //     img,
-  //     precio,
-  //     cantidad,
-  //   });
-
-  //   res.send(resultado);
-  // }
   /**
    * @param {request} req
    * @param {response} res
