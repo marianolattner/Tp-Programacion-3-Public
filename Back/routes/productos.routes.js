@@ -13,4 +13,7 @@ router.put("/:id", ProductoController.modificar);
 
 router.delete("/:id", ProductoController.eliminar);
 
+router.post("/desactivar/:id", ProductoController.desactivar);
+router.post("/activar/:id", ProductoController.activar);
+
 module.exports = router;

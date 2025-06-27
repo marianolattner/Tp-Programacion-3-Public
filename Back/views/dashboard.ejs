@@ -328,13 +328,26 @@
                         <a href="/admin/products/edit/<%= product.id %>" class="btn-edit">
                             <i class="bi bi-pencil"></i> Editar
                         </a>
-                        <form action="/admin/products/delete/<%= product.id %>" method="POST" style="display: inline;">
-                            <button type="submit" class="btn-delete"
-                                onclick="return confirm('¿Eliminar este producto?')">
-                                <i class="bi bi-trash"></i> Eliminar
-                            </button>
-                        </form>
+
+                        <% if (product.disponible) { %>
+                            <form action="/productos/desactivar/<%= product.id %>" method="POST"
+                                style="display: inline;">
+                                <button type="submit" class="btn-delete"
+                                    onclick="return confirm('¿Desactivar este producto?')">
+                                    <i class="bi bi-x-circle"></i> Desactivar
+                                </button>
+                            </form>
+                            <% } else { %>
+                                <form action="/productos/activar/<%= product.id %>" method="POST"
+                                    style="display: inline;">
+                                    <button type="submit" class="btn-edit"
+                                        onclick="return confirm('¿Activar este producto?')">
+                                        <i class="bi bi-check-circle"></i> Activar
+                                    </button>
+                                </form>
+                                <% } %>
                     </div>
+
                 </div>
                 <% }) %>
     </div>
