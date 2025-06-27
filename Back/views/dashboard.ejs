@@ -296,9 +296,11 @@
             <i class="bi bi-plus-circle"></i> Agregar Producto
         </button>
         <div id="filter-group">
-            <button class="btn-filter" onclick="filtrarProductos('item')">Mostrar Items</button>
-            <button class="btn-filter" onclick="filtrarProductos('skin')">Mostrar Skins</button>
+            <button class="btn-filter" onclick="filtrarProductos('0')">Mostrar Items</button>
+            <button class="btn-filter" onclick="filtrarProductos('1')">Mostrar Skins</button>
             <button class="btn-filter" onclick="filtrarProductos('todos')">Mostrar Todos</button>
+
+
         </div>
     </div>
 
@@ -307,7 +309,8 @@
             <% let src='' ; if (product.img.startsWith('http')) { src=product.img; } else if
                 (product.img.startsWith('images/')) { src='/' + product.img; } else { src='/images/' + product.img; } %>
 
-                <div class="tarjeta-producto" data-tipo="<%= product.tipo %>">
+                <div class="tarjeta-producto" data-tipo="<%= product.tipo ? '1' : '0' %>">
+
                     <img src="<%= src %>" alt="<%= product.nombre %>" class="producto-img">
 
                     <h3>
@@ -325,13 +328,26 @@
                         <a href="/admin/products/edit/<%= product.id %>" class="btn-edit">
                             <i class="bi bi-pencil"></i> Editar
                         </a>
-                        <form action="/admin/products/delete/<%= product.id %>" method="POST" style="display: inline;">
-                            <button type="submit" class="btn-delete"
-                                onclick="return confirm('¿Eliminar este producto?')">
-                                <i class="bi bi-trash"></i> Eliminar
-                            </button>
-                        </form>
+
+                        <% if (product.disponible) { %>
+                            <form action="/productos/desactivar/<%= product.id %>" method="POST"
+                                style="display: inline;">
+                                <button type="submit" class="btn-delete"
+                                    onclick="return confirm('¿Desactivar este producto?')">
+                                    <i class="bi bi-x-circle"></i> Desactivar
+                                </button>
+                            </form>
+                            <% } else { %>
+                                <form action="/productos/activar/<%= product.id %>" method="POST"
+                                    style="display: inline;">
+                                    <button type="submit" class="btn-edit"
+                                        onclick="return confirm('¿Activar este producto?')">
+                                        <i class="bi bi-check-circle"></i> Activar
+                                    </button>
+                                </form>
+                                <% } %>
                     </div>
+
                 </div>
                 <% }) %>
     </div>
@@ -369,6 +385,8 @@
                 }
             });
         }
+
+
     </script>
 </body>
 

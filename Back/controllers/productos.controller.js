@@ -7,7 +7,7 @@ class ProductoController {
    * @param {response} res
    */
   static async traerTodos(req, res) {
-    const {page = 0,size = 10} = req.query;
+    const { page = 0, size = 10 } = req.query;
     let options = {
       limit : +size,
       offset : (+page) * (+size),
@@ -66,11 +66,11 @@ class ProductoController {
       where: {disponible: 1},
       order: [['nombre', 'DESC']]
     }
-    const {count, rows} = await ProductoModel.findAndCountAll(options);
+    const { count, rows } = await ProductoModel.findAndCountAll(options);
     res.send({
-      status:'success',
-      total:count,
-      categories:rows
+      status: 'success',
+      total: count,
+      categories: rows
     })
     //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
     //res.send(productos);
@@ -91,7 +91,7 @@ class ProductoController {
    * @param {response} res
    */
 
-  
+
   static async crear(req, res) {
 
     const { nombre, img, precio, cantidad } = req.body;
@@ -111,9 +111,9 @@ class ProductoController {
    */
   static async modificar(req, res) {
     const id = req.params.id;
-    const {nombre,img,precio,cantidad} = req.body;
+    const { nombre, img, precio, cantidad } = req.body;
     const resultado = await ProductoModel.update(
-      { nombre: nombre,img: img,precio: precio,cantidad: cantidad },
+      { nombre: nombre, img: img, precio: precio, cantidad: cantidad },
       { where: { id: id } }
     );
     res.send(resultado);
@@ -132,6 +132,32 @@ class ProductoController {
       where: { id: id },
     });
     res.send(resultado);
+  }
+
+  /**
+   * @param {request} req
+   * @param {response} res
+   */
+  static async desactivar(req, res) {
+    const { id } = req.params;
+    try {
+      await ProductoModel.update({ disponible: false }, { where: { id } });
+      res.redirect('/admin/dashboard');
+    } catch (err) {
+      console.error('Error al desactivar producto:', err);
+      res.status(500).send('Error interno');
+    }
+  }
+
+  static async activar(req, res) {
+    const { id } = req.params;
+    try {
+      await ProductoModel.update({ disponible: true }, { where: { id } });
+      res.redirect('/admin/dashboard');
+    } catch (err) {
+      console.error('Error al activar producto:', err);
+      res.status(500).send('Error interno');
+    }
   }
 }
 
