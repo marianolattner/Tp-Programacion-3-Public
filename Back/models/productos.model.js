@@ -17,7 +17,7 @@ const Producto = sequelize.define("productos", {
     allowNull: false,
   },
   precio: {
-    type: DataTypes.STRING,
+    type: DataTypes.INTEGER,
     allowNull: false,
     autoIncrement: false,
   },
@@ -35,6 +35,6 @@ const Producto = sequelize.define("productos", {
 });
 
 
- //Producto.sync({ alter: true });
+// Producto.sync({ alter: true });
 
 module.exports = Producto;
