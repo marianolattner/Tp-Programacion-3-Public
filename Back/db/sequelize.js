@@ -10,9 +10,7 @@ const sequelize = new Sequelize(
     host: process.env.SQL_HOST,
     port: process.env.SQL_PORT,
     dialectOptions: {
-      ssl: {
-        rejectUnauthorized: false
-      }
+      ssl:false
     }
   }
 );
