@@ -13,9 +13,11 @@ router.get("/:id", ProductoController.traerPorId);
 
 router.post("/", upload.single("img"), ProductoController.crear);
 
-router.put("/:id", ProductoController.modificar);
+router.post("/edit/:id", upload.single("img"), ProductoController.modificar);
 router.delete("/:id", ProductoController.eliminar);
 router.post("/desactivar/:id", ProductoController.desactivar);
 router.post("/activar/:id", ProductoController.activar);
+router.get("/edit/:id", ProductoController.renderEditar);
+
 
 module.exports = router;

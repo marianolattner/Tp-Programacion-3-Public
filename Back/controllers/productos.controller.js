@@ -110,14 +110,24 @@ class ProductoController {
    * @param {response} res
    */
   static async modificar(req, res) {
-    const id = req.params.id;
-    const { nombre, img, precio, cantidad } = req.body;
-    const resultado = await ProductoModel.update(
-      { nombre: nombre, img: img, precio: precio, cantidad: cantidad },
-      { where: { id: id } }
-    );
-    res.send(resultado);
+    const { id } = req.params;
+    const { nombre, precio, cantidad, tipo } = req.body;
+
+    const updateData = { nombre, precio, cantidad, tipo };
+
+    if (req.file) {
+      updateData.img = "images/" + req.file.filename;
+    }
+
+    try {
+      await ProductoModel.update(updateData, { where: { id } });
+      res.redirect("/admin/dashboard");
+    } catch (error) {
+      console.error("Error al modificar el producto:", error);
+      res.status(500).send("Error interno");
+    }
   }
+
 
   /**
    * Trae el id por params
@@ -182,6 +192,19 @@ class ProductoController {
     } catch (error) {
       console.error("Error al crear producto:", error);
       res.status(500).send("Error interno al crear el producto");
+    }
+  }
+
+
+  static async renderEditar(req, res) {
+    const { id } = req.params;
+    try {
+      const producto = await ProductoModel.findByPk(id);
+      if (!producto) return res.status(404).send("Producto no encontrado");
+      res.render("editar", { producto });
+    } catch (err) {
+      console.error("Error al cargar el formulario de edición:", err);
+      res.status(500).send("Error interno");
     }
   }
 
