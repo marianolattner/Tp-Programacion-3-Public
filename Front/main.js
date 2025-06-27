@@ -14,3 +14,8 @@ function handleSubmit(e) {
     window.location.href = "http://127.0.0.1:5500/front/items.html";
   }
 }
+
+document.getElementById("adminToggle").addEventListener("click", () => {
+  window.location.href = "login.html";
+});
+
