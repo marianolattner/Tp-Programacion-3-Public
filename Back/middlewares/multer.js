@@ -18,7 +18,8 @@ const storage = multer.diskStorage({
     filename: function (req, file, cb) {
         const ext = path.extname(file.originalname).toLowerCase();
         const name = path.basename(file.originalname, ext).replace(/\s+/g, "_"); // reemplaza espacios por _
-        cb(null, `${name}-${Date.now()}${ext}`);
+        cb(null, `${name}${ext}`);
+
     },
 });
 
