@@ -11,9 +11,10 @@ const productosPorPagina = 10;
 let paginaActual = 0;
 let totalProductos = 0;
 
-// Estado de filtros
+
 let filtro = {
-    orden: null,
+    orden: null, 
+    tipo: null  
 };
 
 toggleBtn.addEventListener('click', () => {
@@ -38,6 +39,7 @@ btnSiguiente.addEventListener('click', () => {
     actualizarVista();
 });
 
+
 document.getElementById('ordenar-alfabeticamente').addEventListener('click', () => {
     if (filtro.orden === "asc") filtro.orden = "desc";
     else if (filtro.orden === "desc") filtro.orden = null;
@@ -45,6 +47,7 @@ document.getElementById('ordenar-alfabeticamente').addEventListener('click', () 
     paginaActual = 0;
     actualizarVista();
 });
+
 
 document.getElementById('ordenar-precio').addEventListener('click', () => {
     if (filtro.orden === "precioAsc") filtro.orden = "precioDesc";
@@ -54,10 +57,37 @@ document.getElementById('ordenar-precio').addEventListener('click', () => {
     actualizarVista();
 });
 
+
+document.querySelectorAll('.btn-filtro').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const tipo = btn.getAttribute('data-tipo');
+        filtro.tipo = (filtro.tipo === tipo) ? null : tipo;
+        paginaActual = 0;
+        actualizarVista();
+    });
+});
+
 function construirRutaAPI() {
     const base = "http://localhost:3000/productos";
-    if (!filtro.orden) return `${base}?page=${paginaActual}&size=${productosPorPagina}`;
-    return `${base}/${filtro.orden}?page=${paginaActual}&size=${productosPorPagina}`;
+    let ruta = "";
+
+    if (filtro.tipo && filtro.orden) {
+        ruta = `/traerTodos${capitalize(filtro.tipo)}s/${filtro.orden}`;
+    }
+   
+    else if (filtro.tipo) {
+        ruta = `/traerTodos${capitalize(filtro.tipo)}s`;
+    }
+
+    else if (filtro.orden) {
+        ruta = `/${filtro.orden}`;
+    }
+
+    return `${base}${ruta}?page=${paginaActual}&size=${productosPorPagina}`;
+}
+
+function capitalize(str) {
+    return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
 async function cargarProductos() {
@@ -103,6 +133,5 @@ document.getElementById('boton-carrito').addEventListener('click', () => {
         window.location.href = 'carrito.html';
     }
 });
-
 
 actualizarVista();
