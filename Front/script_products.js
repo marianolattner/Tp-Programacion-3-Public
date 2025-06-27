@@ -133,5 +133,5 @@ document.getElementById('boton-carrito').addEventListener('click', () => {
         window.location.href = 'carrito.html';
     }
 });
-
+                
 actualizarVista();
