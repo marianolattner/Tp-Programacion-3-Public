@@ -6,8 +6,6 @@ var paginaActual = 0;
 const productosPorPagina = 10;
 
 
-let ordenActual = 'ninguno';
-let tipoFiltroActual = 'todos';
 
 const toggleBtn = document.getElementById('menu-toggle');
 const navBar = document.getElementById('nav-bar-container');
@@ -57,9 +55,9 @@ function actualizarIndicadorPagina() {
     indicador.textContent = `Página ${paginaActual + 1}`; // +1 porque empieza en 0
 }
 
-async function cargarProductos(pagina = 0, size = productosPorPagina) {
+async function cargarProductos(pagina = 0, size = productosPorPagina,parm="/") {
     try {
-        const res = await fetch(`http://localhost:3000/productos?page=${pagina}&size=${size}`);
+        const res = await fetch(`http://localhost:3000/productos${parm}?page=${pagina}&size=${size}`);
         const datos = await res.json();
 
         totalProductos = datos.total;
@@ -70,7 +68,10 @@ async function cargarProductos(pagina = 0, size = productosPorPagina) {
             new Producto(element.nombre, element.precio, element.img, element.tipo)
         );
 
-        aplicarFiltrosYOrdenamiento();
+            contenedor.innerHTML = "";
+            productos.forEach(function (producto) {
+            contenedor.appendChild(producto.createHtmlElement());
+    });
 
 
     } catch (error) {
@@ -85,98 +86,43 @@ cargarProductos(paginaActual).then(() => {
 
 const contenedor = document.getElementById('productos-contenedor');
 
-function ordenarPorPrecio(productos) {
-    const productosOrdenados = [...productos];
-    productosOrdenados.sort(function (a, b) {
-        return a.precio - b.precio;
-    });
-    return productosOrdenados;
-}
 
-function ordenarAlfabeticamente(productos) {
-    const productosOrdenados = [...productos];
-    productosOrdenados.sort(function (a, b) {
-        return a.titulo.localeCompare(b.titulo);
-    });
-    return productosOrdenados;
-}
 
-function aplicarFiltrosYOrdenamiento() {
-    contenedor.innerHTML = "";
+cargarProductos(paginaActual, productosPorPagina);
 
-    let productosFiltrados;
 
-    if (tipoFiltroActual === "todos") {
-        productosFiltrados = productos;
-    } else {
-        productosFiltrados = productos.filter(function (p) {
-            return p.tipo === tipoFiltroActual;
-        });
-    }
+var filtroNormalPrecio = 0;
 
-    if (ordenActual === 'precio') {
-        productosFiltrados = ordenarPorPrecio(productosFiltrados);
-    } else if (ordenActual === 'alfabetico') {
-        productosFiltrados = ordenarAlfabeticamente(productosFiltrados);
-    }
 
-    productosFiltrados.forEach(function (producto) {
-        contenedor.appendChild(producto.createHtmlElement());
-    });
-}
-
-function filtrarProductos(tipo) {
-    tipoFiltroActual = tipo;
-    aplicarFiltrosYOrdenamiento();
-}
-
-const filtros = document.querySelectorAll('.btn-filtro[data-tipo]');
-filtros.forEach(function (boton) {
-    boton.addEventListener('click', function () {
-        filtros.forEach(function (btn) {
-            btn.classList.remove('activo');
-        });
-        boton.classList.add('activo');
-
-        const tipo = boton.dataset.tipo;
-        ordenActual = 'ninguno';
-        document.getElementById('ordenar-precio').classList.remove('activo');
-        document.getElementById('ordenar-alfabeticamente').classList.remove('activo');
-        filtrarProductos(tipo);
-    });
-});
 
 document.getElementById('ordenar-precio').addEventListener('click', function () {
-    if (ordenActual === 'precio') {
-        ordenActual = 'ninguno';
-    } else {
-        ordenActual = 'precio';
-    }
-
-    aplicarFiltrosYOrdenamiento();
-
-    document.getElementById('ordenar-alfabeticamente').classList.remove('activo');
-    if (ordenActual === 'precio') {
-        document.getElementById('ordenar-precio').classList.add('activo');
-    } else {
-        document.getElementById('ordenar-precio').classList.remove('activo');
+    if(filtroNormalPrecio === 0){
+        cargarProductos(paginaActual, productosPorPagina,"/asc");
+        filtroNormalPrecio = 1;
+    }else{
+        if(filtroNormalPrecio === 1){
+            cargarProductos(paginaActual, productosPorPagina,"/desc");
+            filtroNormalPrecio = 2;
+        }else{
+            cargarProductos(paginaActual, productosPorPagina);
+            filtroNormalPrecio = 0;
+        }
     }
 });
 
+var filtroNormal = 0;
 document.getElementById('ordenar-alfabeticamente').addEventListener('click', function () {
-    if (ordenActual === 'alfabetico') {
-        ordenActual = 'ninguno';
-    } else {
-        ordenActual = 'alfabetico';
-    }
-
-    aplicarFiltrosYOrdenamiento();
-
-    document.getElementById('ordenar-precio').classList.remove('activo');
-    if (ordenActual === 'alfabetico') {
-        document.getElementById('ordenar-alfabeticamente').classList.add('activo');
-    } else {
-        document.getElementById('ordenar-alfabeticamente').classList.remove('activo');
+    if(filtroNormal === 0){
+        cargarProductos(paginaActual, productosPorPagina,"/asc");
+        filtroNormal = 1;
+    }else{
+        if(filtroNormal === 1){
+            cargarProductos(paginaActual, productosPorPagina,"/desc");
+            filtroNormal = 2;
+        }else{
+            cargarProductos(paginaActual, productosPorPagina);
+            filtroNormal = 0;
+        }
     }
 });
 
@@ -184,4 +130,4 @@ document.getElementById('boton-logo').addEventListener('click', function () {
     localStorage.removeItem('cart');
 });
 
-aplicarFiltrosYOrdenamiento();
+cargarProductos(paginaActual, productosPorPagina);
