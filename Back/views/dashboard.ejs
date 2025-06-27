@@ -51,6 +51,8 @@
             justify-content: space-between;
             padding: 10px 20px;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         #header-products h1 {
@@ -85,6 +87,8 @@
             justify-content: space-between;
             padding: 15px 20px;
             background-color: var(--header-bg-color);
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .btn-admin {
@@ -103,6 +107,26 @@
         .btn-admin:hover {
             background-color: var(--btn-primary-hover);
             transform: translateY(-2px);
+        }
+
+        .btn-filter {
+            background-color: var(--btn-primary-color);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-filter:hover {
+            background-color: var(--btn-primary-hover);
+        }
+
+        #filter-group {
+            display: flex;
+            gap: 10px;
         }
 
         #productos-contenedor {
@@ -200,8 +224,6 @@
             height: 24px;
         }
 
-
-
         @media (max-width: 1050px) {
             #productos-contenedor {
                 grid-template-columns: repeat(3, 1fr);
@@ -235,27 +257,23 @@
                 padding: 15px;
             }
 
-            .btn-admin {
+            .btn-admin,
+            .btn-filter {
                 width: 90%;
                 justify-content: center;
                 text-align: center;
+            }
+
+            #filter-group {
+                flex-direction: column;
+                width: 100%;
+                align-items: center;
             }
         }
 
         @media (max-width: 480px) {
             #productos-contenedor {
                 grid-template-columns: 1fr;
-            }
-
-            #header-products {
-                flex-direction: column;
-                gap: 10px;
-                text-align: center;
-            }
-
-            .admin-actions {
-                flex-direction: column;
-                gap: 10px;
             }
         }
     </style>
@@ -277,11 +295,11 @@
         <button class="btn-admin" onclick="location.href='/admin/products/add'">
             <i class="bi bi-plus-circle"></i> Agregar Producto
         </button>
-        <button class="btn-admin" onclick="location.href='/admin/dashboard'">
-            <i class="bi bi-arrow-clockwise"></i> Actualizar
-        </button>
-
-
+        <div id="filter-group">
+            <button class="btn-filter" onclick="filtrarProductos('item')">Mostrar Items</button>
+            <button class="btn-filter" onclick="filtrarProductos('skin')">Mostrar Skins</button>
+            <button class="btn-filter" onclick="filtrarProductos('todos')">Mostrar Todos</button>
+        </div>
     </div>
 
     <div id="productos-contenedor">
@@ -289,7 +307,7 @@
             <% let src='' ; if (product.img.startsWith('http')) { src=product.img; } else if
                 (product.img.startsWith('images/')) { src='/' + product.img; } else { src='/images/' + product.img; } %>
 
-                <div class="tarjeta-producto">
+                <div class="tarjeta-producto" data-tipo="<%= product.tipo %>">
                     <img src="<%= src %>" alt="<%= product.nombre %>" class="producto-img">
 
                     <h3>
@@ -318,7 +336,6 @@
                 <% }) %>
     </div>
 
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // Toggle dark/light mode
@@ -327,26 +344,31 @@
             const currentTheme = html.getAttribute('data-bs-theme');
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
             html.setAttribute('data-bs-theme', newTheme);
-
-            // Guardar preferencia en localStorage
             localStorage.setItem('theme', newTheme);
-
-            // Cambiar icono
             this.classList.toggle('bi-brightness-high');
             this.classList.toggle('bi-moon');
         });
 
-        // Cargar tema guardado al iniciar
         document.addEventListener('DOMContentLoaded', function () {
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-bs-theme', savedTheme);
-
             const modeToggler = document.getElementById('mode-toggler');
             if (savedTheme === 'dark') {
                 modeToggler.classList.remove('bi-brightness-high');
                 modeToggler.classList.add('bi-moon');
             }
         });
+
+        function filtrarProductos(tipo) {
+            const tarjetas = document.querySelectorAll('.tarjeta-producto');
+            tarjetas.forEach(t => {
+                if (tipo === 'todos' || t.dataset.tipo === tipo) {
+                    t.style.display = 'flex';
+                } else {
+                    t.style.display = 'none';
+                }
+            });
+        }
     </script>
 </body>
 
