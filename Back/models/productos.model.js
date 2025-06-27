@@ -1,7 +1,7 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../db/sequelize");
 
-const Producto = sequelize.define("Producto", {
+const Producto = sequelize.define("productos", {
   id: {
     type: DataTypes.INTEGER,
     primaryKey: true,
@@ -29,11 +29,16 @@ const Producto = sequelize.define("Producto", {
     type: DataTypes.BOOLEAN,
     allowNull: false,
     defaultValue: true
+  },
+  tipo:{
+    type:DataTypes.BOOLEAN,
+    allowNull:false,
+    defaultValue:true
   }
 
 });
 
 
-// Producto.sync({ alter: true });
+ //Producto.sync({ alter: true });
 
 module.exports = Producto;
