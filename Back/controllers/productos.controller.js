@@ -76,6 +76,41 @@ class ProductoController {
     //res.send(productos);
   }
 
+  static async traerTodosPrecioAsc(req, res) {
+    const {page = 0,size = 10} = req.query;
+    let options = {
+      limit : +size,
+      offset : (+page) * (+size),
+      where: {disponible: 1},
+      order: [['precio', 'ASC']]
+    }
+    const { count, rows } = await ProductoModel.findAndCountAll(options);
+    res.send({
+      status: 'success',
+      total: count,
+      categories: rows
+    })
+    //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
+    //res.send(productos);
+  }
+  static async traerTodosPrecioDesc(req, res) {
+    const {page = 0,size = 10} = req.query;
+    let options = {
+      limit : +size,
+      offset : (+page) * (+size),
+      where: {disponible: 1},
+      order: [['precio', 'DESC']]
+    }
+    const { count, rows } = await ProductoModel.findAndCountAll(options);
+    res.send({
+      status: 'success',
+      total: count,
+      categories: rows
+    })
+    //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
+    //res.send(productos);
+  }
+
   /**
    * @param {request} req
    * @param {response} res
@@ -111,9 +146,9 @@ class ProductoController {
    */
   static async modificar(req, res) {
     const id = req.params.id;
-    const { nombre, img, precio, cantidad } = req.body;
+    const { nombre, img, precio, cantidad,disponible } = req.body;
     const resultado = await ProductoModel.update(
-      { nombre: nombre, img: img, precio: precio, cantidad: cantidad },
+      { nombre: nombre, img: img, precio: precio, cantidad: cantidad,disponible:disponible },
       { where: { id: id } }
     );
     res.send(resultado);
