@@ -1,138 +1,97 @@
 import { Producto } from './Producto.js';
 import { btnSweetAlert } from './functions.js';
 
-
-var paginaActual = 0;
-const productosPorPagina = 10;
-
-
-
 const toggleBtn = document.getElementById('menu-toggle');
 const navBar = document.getElementById('nav-bar-container');
 const btnSiguiente = document.getElementById('siguiente');
 const btnAnterior = document.getElementById('anterior');
+const contenedor = document.getElementById('productos-contenedor');
 
-toggleBtn.addEventListener('click', function () {
+const productosPorPagina = 10;
+let paginaActual = 0;
+let totalProductos = 0;
+
+// Estado de filtros
+let filtro = {
+    orden: null,
+};
+
+toggleBtn.addEventListener('click', () => {
     navBar.classList.toggle('active');
 });
 
 btnAnterior.addEventListener('click', () => {
-    let parm = { 'title': 'No puede retroceder', 'icon': 'error' }
     if (paginaActual <= 0) {
-        btnSweetAlert(parm);
-        // alert('No puede ir atras');
-    } else {
-        paginaActual -= 1;
-        cargarProductos(paginaActual, productosPorPagina);
-        actualizarIndicadorPagina();
+        btnSweetAlert({ title: 'No puede retroceder', icon: 'error' });
+        return;
     }
-})
-
+    paginaActual--;
+    actualizarVista();
+});
 
 btnSiguiente.addEventListener('click', () => {
-    console.log(paginaActual)
-
-    if (((paginaActual + 1) * productosPorPagina) >= totalProductos) {
-        let parm = { 'title': 'No puede avanzar mas', 'icon': 'error' };
-        btnSweetAlert(parm);
-    } else {
-        console.log(productosPorPagina)
-        paginaActual += 1;
-        cargarProductos(paginaActual, productosPorPagina);
-        actualizarIndicadorPagina();
+    if ((paginaActual + 1) * productosPorPagina >= totalProductos) {
+        btnSweetAlert({ title: 'No puede avanzar más', icon: 'error' });
+        return;
     }
+    paginaActual++;
+    actualizarVista();
 });
 
-var productos = [];
+document.getElementById('ordenar-alfabeticamente').addEventListener('click', () => {
+    if (filtro.orden === "asc") filtro.orden = "desc";
+    else if (filtro.orden === "desc") filtro.orden = null;
+    else filtro.orden = "asc";
+    paginaActual = 0;
+    actualizarVista();
+});
 
+document.getElementById('ordenar-precio').addEventListener('click', () => {
+    if (filtro.orden === "precioAsc") filtro.orden = "precioDesc";
+    else if (filtro.orden === "precioDesc") filtro.orden = null;
+    else filtro.orden = "precioAsc";
+    paginaActual = 0;
+    actualizarVista();
+});
 
-
-
-var totalProductos = 0;
-
-function actualizarIndicadorPagina() {
-    const indicador = document.getElementById('indicador-pagina');
-    indicador.textContent = `Página ${paginaActual + 1}`; // +1 porque empieza en 0
+function construirRutaAPI() {
+    const base = "http://localhost:3000/productos";
+    if (!filtro.orden) return `${base}?page=${paginaActual}&size=${productosPorPagina}`;
+    return `${base}/${filtro.orden}?page=${paginaActual}&size=${productosPorPagina}`;
 }
 
-async function cargarProductos(pagina = 0, size = productosPorPagina,parm="/") {
+async function cargarProductos() {
     try {
-        const res = await fetch(`http://localhost:3000/productos${parm}?page=${pagina}&size=${size}`);
+        const url = construirRutaAPI();
+        const res = await fetch(url);
         const datos = await res.json();
-
         totalProductos = datos.total;
 
-        console.log(datos)
-
-        productos = datos.categories.map(element =>
-            new Producto(element.nombre, element.precio, element.img, element.tipo)
+        const productos = datos.categories.map(p =>
+            new Producto(p.nombre, p.precio, p.img, p.tipo)
         );
 
-            contenedor.innerHTML = "";
-            productos.forEach(function (producto) {
-            contenedor.appendChild(producto.createHtmlElement());
-    });
-
-
-    } catch (error) {
-        console.error("Error al cargar productos:", error);
+        contenedor.innerHTML = "";
+        productos.forEach(p => contenedor.appendChild(p.createHtmlElement()));
+    } catch (err) {
+        console.error("Error al cargar productos:", err);
     }
 }
 
-cargarProductos(paginaActual).then(() => {
-    actualizarIndicadorPagina();
-});
+function actualizarIndicadorPagina() {
+    document.getElementById('indicador-pagina').textContent = `Página ${paginaActual + 1}`;
+}
 
+function actualizarVista() {
+    cargarProductos().then(actualizarIndicadorPagina);
+}
 
-const contenedor = document.getElementById('productos-contenedor');
-
-
-
-cargarProductos(paginaActual, productosPorPagina);
-
-
-var filtroNormalPrecio = 0;
-
-
-
-document.getElementById('ordenar-precio').addEventListener('click', function () {
-    if(filtroNormalPrecio === 0){
-        cargarProductos(paginaActual, productosPorPagina,"/asc");
-        filtroNormalPrecio = 1;
-    }else{
-        if(filtroNormalPrecio === 1){
-            cargarProductos(paginaActual, productosPorPagina,"/desc");
-            filtroNormalPrecio = 2;
-        }else{
-            cargarProductos(paginaActual, productosPorPagina);
-            filtroNormalPrecio = 0;
-        }
-    }
-});
-
-var filtroNormal = 0;
-document.getElementById('ordenar-alfabeticamente').addEventListener('click', function () {
-    if(filtroNormal === 0){
-        cargarProductos(paginaActual, productosPorPagina,"/asc");
-        filtroNormal = 1;
-    }else{
-        if(filtroNormal === 1){
-            cargarProductos(paginaActual, productosPorPagina,"/desc");
-            filtroNormal = 2;
-        }else{
-            cargarProductos(paginaActual, productosPorPagina);
-            filtroNormal = 0;
-        }
-    }
-});
-
-document.getElementById('boton-logo').addEventListener('click', function () {
+document.getElementById('boton-logo').addEventListener('click', () => {
     localStorage.removeItem('cart');
 });
 
 document.getElementById('boton-carrito').addEventListener('click', () => {
     const carrito = JSON.parse(localStorage.getItem('cart')) || {};
-
     if (Object.keys(carrito).length === 0) {
         Swal.fire({
             icon: 'info',
@@ -145,4 +104,5 @@ document.getElementById('boton-carrito').addEventListener('click', () => {
     }
 });
 
-aplicarFiltrosYOrdenamiento();
+
+actualizarVista();
