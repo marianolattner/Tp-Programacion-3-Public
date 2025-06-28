@@ -33,6 +33,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     totalAmount.textContent = total;
 
+    document.getElementById('btn-volver').addEventListener('click', () => {
+        localStorage.clear();
+        window.location.href = 'index.html';
+    });
+
     // Boton para generar PDF
     document.getElementById('btn-imprimir').addEventListener('click', () => {
         const { jsPDF } = window.jspdf;

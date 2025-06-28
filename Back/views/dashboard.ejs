@@ -225,6 +225,23 @@
             height: 24px;
         }
 
+        .btn-salir {
+            background-color: #6b7280;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-salir:hover {
+            background-color: #4b5563;
+        }
+
         @media (max-width: 1050px) {
             #productos-contenedor {
                 grid-template-columns: repeat(3, 1fr);
@@ -293,9 +310,15 @@
     </header>
 
     <div class="admin-actions">
-        <button class="btn-admin" onclick="location.href='/admin/products/add'">
-            <i class="bi bi-plus-circle"></i> Agregar Producto
-        </button>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-admin" onclick="location.href='/admin/products/add'">
+                <i class="bi bi-plus-circle"></i> Agregar Producto
+            </button>
+
+            <button class="btn-salir" onclick="location.href=''">
+                <i class="bi bi-box-arrow-left"></i> Salir
+            </button>
+        </div>
 
         <div id="filter-group">
             <button class="btn-filter" onclick="filtrarProductos('0')">Mostrar Items</button>

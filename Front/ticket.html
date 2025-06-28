@@ -23,10 +23,10 @@
 
             </button>
             <script>
-                setTimeout (()=>{
+                setTimeout(() => {
                     localStorage.clear();
                     window.location.href = "http://127.0.0.1:5500/front/index.html";
-                },10000)
+                }, 10000)
                 function btnClear() {
                     localStorage.clear();
                     window.location.href = "http://127.0.0.1:5500/front/index.html";
@@ -46,7 +46,11 @@
                 <span id="total-amount">0</span>
                 <img src="images/coins.png" alt="Moneda" class="icono-moneda" />
             </div>
-            <button id="btn-imprimir" class="btn-imprimir">Imprimir Ticket</button>
+
+            <div style="display: flex; gap: 10px;">
+                <button id="btn-volver" class="btn-imprimir">Volver al Inicio</button>
+                <button id="btn-imprimir" class="btn-imprimir">Imprimir Ticket</button>
+            </div>
         </footer>
     </main>
 
