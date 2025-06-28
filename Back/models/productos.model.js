@@ -21,11 +21,6 @@ const Producto = sequelize.define("productos", {
     allowNull: false,
     autoIncrement: false,
   },
-  cantidad: {
-    type: DataTypes.INTEGER,
-    allowNull: false,
-    autoIncrement: false,
-  },
   disponible: {
     type: DataTypes.BOOLEAN,
     allowNull: false,
