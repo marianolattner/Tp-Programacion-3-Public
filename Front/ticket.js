@@ -2,6 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const ticketContent = document.getElementById('ticket-content');
     const totalAmount = document.getElementById('total-amount');
     const cart = JSON.parse(localStorage.getItem('cart')) || {};
+    const nombre = localStorage.getItem('nombre');
+    const ahora = new Date();
+    const urlBaseImagenes = 'http://localhost:3000/images/';
 
     if (Object.keys(cart).length === 0) {
         ticketContent.innerHTML = '<p style="padding:20px;">El carrito está vacío.</p>';
@@ -10,12 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let total = 0;
     const productos = [];
-    const nombre = localStorage.getItem('nombre');
-    const urlBaseImagenes = 'http://localhost:3000/images/';
 
     Object.values(cart).forEach(producto => {
         const { titulo, precio, cantidad, imagen } = producto;
-        const nombreArchivo = imagen.split('/').pop()
+        const nombreArchivo = imagen.split('/').pop();
         const rutaCompleta = `${urlBaseImagenes}${nombreArchivo}`;
 
         const subtotal = precio * cantidad;
@@ -36,6 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     totalAmount.textContent = total;
 
+    const infoCliente = document.getElementById('info-cliente');
+    infoCliente.innerHTML = `
+      <strong>Cliente:</strong> ${nombre}<br>
+      <strong>Fecha:</strong> ${ahora.toLocaleDateString()}<br>
+      <strong>Hora:</strong> ${ahora.toLocaleTimeString()}
+    `;
+
     document.getElementById('btn-volver').addEventListener('click', () => {
         localStorage.clear();
         window.location.href = 'index.html';
@@ -49,7 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
         doc.setFontSize(16);
         doc.text('Tienda Bronce IV', 105, 20, { align: 'center' });
 
-        const ahora = new Date();
         doc.setFontSize(10);
         doc.text(`${nombre}, Fecha: ${ahora.toLocaleDateString()} - Hora: ${ahora.toLocaleTimeString()}`, 105, 30, { align: 'center' });
 
