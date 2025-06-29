@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         totalAmount.textContent = "TOTAL: " + total;
-    };
+    }
 
     Object.values(cart).forEach((producto) => {
         const { titulo, precio, cantidad, imagen } = producto;
@@ -51,7 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
         tr.appendChild(td);
 
         const img = document.createElement("img");
-        img.src = imagen;
+        const nombreArchivo = imagen.split('/').pop();
+        img.src = `http://localhost:3000/images/${nombreArchivo}`;
         img.alt = `Imagen de ${titulo}`;
         img.className = "ball";
         td.append(img);
@@ -64,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
         td3.appendChild(subtotalText);
 
         const coinImg = document.createElement("img");
-        coinImg.src = "images/coins.png";
+        coinImg.src = "http://localhost:3000/images/coins.png";
         coinImg.alt = "Moneda";
         coinImg.className = "icono-moneda";
         td3.appendChild(coinImg);
@@ -101,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tr.appendChild(td2);
 
         const coinImg2 = document.createElement("img");
-        coinImg2.src = "images/coins.png";
+        coinImg2.src = "http://localhost:3000/images/coins.png";
         coinImg2.alt = "Moneda";
         coinImg2.className = "icono-moneda";
         td2.appendChild(coinImg2);
