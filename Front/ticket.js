@@ -4,25 +4,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const cart = JSON.parse(localStorage.getItem('cart')) || {};
 
     if (Object.keys(cart).length === 0) {
-        ticketContent.innerHTML = '<p>El carrito está vacío.</p>';
+        ticketContent.innerHTML = '<p style="padding:20px;">El carrito está vacío.</p>';
         return;
     }
 
     let total = 0;
     const productos = [];
-    var nombre = localStorage.getItem('nombre');
-    console.log(nombre);
-    // Mostrar productos en el ticket
+    const nombre = localStorage.getItem('nombre');
+    const urlBaseImagenes = 'http://localhost:3000/images/';
+
     Object.values(cart).forEach(producto => {
         const { titulo, precio, cantidad, imagen } = producto;
+        const nombreArchivo = imagen.split('/').pop()
+        const rutaCompleta = `${urlBaseImagenes}${nombreArchivo}`;
+
         const subtotal = precio * cantidad;
         total += subtotal;
-        productos.push({ titulo, precio, cantidad, subtotal, imagen });
+        productos.push({ titulo, precio, cantidad, subtotal, imagen: rutaCompleta });
 
         const item = document.createElement('div');
         item.classList.add('producto-ticket');
         item.innerHTML = `
-            <img src="${imagen}" alt="${titulo}">
+            <img src="${rutaCompleta}" alt="${titulo}">
             <div class="producto-info">
                 <h4>${titulo}</h4>
                 <p class="precio">${cantidad} x ${precio} = <strong>${subtotal}</strong></p>
@@ -38,12 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = 'index.html';
     });
 
-    // Boton para generar PDF
     document.getElementById('btn-imprimir').addEventListener('click', () => {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
-
-        doc.addImage('images/logo.png', 'PNG', 15, 15, 30, 15);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(16);
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const ahora = new Date();
         doc.setFontSize(10);
-        doc.text(`${nombre},Fecha: ${ahora.toLocaleDateString()} - Hora: ${ahora.toLocaleTimeString()}`, 105, 30, { align: 'center' });
+        doc.text(`${nombre}, Fecha: ${ahora.toLocaleDateString()} - Hora: ${ahora.toLocaleTimeString()}`, 105, 30, { align: 'center' });
 
         let y = 45;
         productos.forEach(producto => {
