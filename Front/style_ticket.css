@@ -2,59 +2,63 @@ body,
 html {
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
-    background-color: #eef2f7;
-    color: #1f1f1f;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
     height: 100%;
 }
 
-#main-ticket {
-    max-width: 900px;
-    margin: 20px auto;
-    padding: 20px;
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-    display: flex;
-    flex-direction: column;
-    height: 90vh;
+html {
+    overflow-y: hidden;
 }
 
-#header-ticket {
+#main-ticket {
+    max-width: 960px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+#header-products {
+    background-color: #212529;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
 }
 
-#btn-volver {
-    background-color: #3b82f6;
-    border: none;
-    color: white;
-    padding: 8px 15px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
+#header-products h1 {
+    font-size: 24px;
+    margin: 0;
 }
 
-#btn-volver:hover {
-    background-color: #2563eb;
+#header-products .alumnos {
+    font-size: 14px;
+    font-style: italic;
+    color: #adb5bd;
+}
+
+#logo {
+    height: 50px;
 }
 
 #ticket-content {
-    flex-grow: 1;
-    overflow-y: auto;
+    margin-top: 20px;
     border-top: 1px solid #ccc;
     border-bottom: 1px solid #ccc;
     padding: 10px 0;
+    max-height: 400px;
+    overflow-y: auto;
 }
 
 .producto-ticket {
     display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 12px 0;
+    gap: 20px;
+    padding: 10px 0;
     border-bottom: 1px solid #eee;
 }
 
@@ -62,53 +66,26 @@ html {
     width: 80px;
     height: 80px;
     object-fit: contain;
-    border-radius: 8px;
-}
-
-.producto-info {
-    flex-grow: 1;
+    border-radius: 6px;
 }
 
 .producto-info h4 {
-    margin: 0 0 8px 0;
+    margin: 0 0 5px 0;
 }
 
 .producto-info .precio {
     font-weight: bold;
-    font-size: 16px;
-}
-
-.contador-container {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.btn-contador {
-    background-color: #ea7320;
-    border: none;
-    border-radius: 5px;
-    color: white;
-    width: 30px;
-    height: 30px;
-    font-size: 20px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.btn-contador:hover {
-    background-color: #c95a11;
 }
 
 #footer-ticket {
-    margin-top: 15px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-top: 20px;
 }
 
 #total-container {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: bold;
     display: flex;
     align-items: center;
@@ -120,62 +97,20 @@ html {
     height: 24px;
 }
 
-.btn-imprimir {
-    background-color: #22c55e;
-    border: none;
-    color: white;
-    padding: 12px 25px;
-    border-radius: 8px;
+.btn {
+    padding: 10px 20px;
     font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.btn-imprimir:hover {
-    background-color: #16a34a;
-}
-
-#header-products {
-    background-color: #1f2937;
-    grid-row: 1;
-    grid-column: 2 / 3;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px;
-    gap: 12px;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
-    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
-    position: relative;
-}
-
-#header-products h1 {
-    margin: 0;
-    font-size: 24px;
-    text-align: center;
-    flex: 1;
-    color: #f9fafb;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
-}
-
-#header-products .alumnos {
-    margin: 0;
-    font-size: 14px;
-    text-align: right;
-    min-width: 200px;
-    font-style: italic;
-    color: #d1d5db;
-}
-
-#logo {
-    width: 90px;
-    height: auto;
-    margin-right: 15px;
-}
-
-#boton-logo {
-    background-color: #1f2937;
     border: none;
+    border-radius: 6px;
     cursor: pointer;
+}
+
+.btn-success {
+    background-color: #198754;
+    color: white;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    color: white;
 }

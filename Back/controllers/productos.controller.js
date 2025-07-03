@@ -9,59 +9,59 @@ class ProductoController {
   static async traerTodos(req, res) {
     const { page = 0, size = 10 } = req.query;
     let options = {
-      limit : +size,
-      offset : (+page) * (+size),
-      where: {disponible: 1}
+      limit: +size,
+      offset: (+page) * (+size),
+      where: { disponible: 1 }
     }
-    const {count, rows} = await ProductoModel.findAndCountAll(options);
+    const { count, rows } = await ProductoModel.findAndCountAll(options);
     res.send({
-      status:'success',
-      total:count,
-      categories:rows
+      status: 'success',
+      total: count,
+      categories: rows
     })
     //const productos = await ProductoModel.findAll({offset: 0, limit : 2});
     //res.send(productos);
   }
 
   static async traerTodosAsc(req, res) {
-    const {page = 0,size = 10} = req.query;
+    const { page = 0, size = 10 } = req.query;
     let options = {
-      limit : +size,
-      offset : (+page) * (+size),
-      where: {disponible: 1},
+      limit: +size,
+      offset: (+page) * (+size),
+      where: { disponible: 1 },
       order: [['nombre', 'ASC']]
     }
-    const {count, rows} = await ProductoModel.findAndCountAll(options);
+    const { count, rows } = await ProductoModel.findAndCountAll(options);
     res.send({
-      status:'success',
-      total:count,
-      categories:rows
+      status: 'success',
+      total: count,
+      categories: rows
     })
 
   }
   static async traerTodosDesc(req, res) {
-    const {page = 0,size = 10} = req.query;
+    const { page = 0, size = 10 } = req.query;
     let options = {
-      limit : +size,
-      offset : (+page) * (+size),
-      where: {disponible: 1},
+      limit: +size,
+      offset: (+page) * (+size),
+      where: { disponible: 1 },
       order: [['nombre', 'DESC']]
     }
-    const {count, rows} = await ProductoModel.findAndCountAll(options);
+    const { count, rows } = await ProductoModel.findAndCountAll(options);
     res.send({
-      status:'success',
-      total:count,
-      categories:rows
+      status: 'success',
+      total: count,
+      categories: rows
     })
 
   }
-  
+
   static async traerTodosDesc(req, res) {
-    const {page = 0,size = 10} = req.query;
+    const { page = 0, size = 10 } = req.query;
     let options = {
-      limit : +size,
-      offset : (+page) * (+size),
-      where: {disponible: 1},
+      limit: +size,
+      offset: (+page) * (+size),
+      where: { disponible: 1 },
       order: [['nombre', 'DESC']]
     }
     const { count, rows } = await ProductoModel.findAndCountAll(options);
@@ -74,11 +74,11 @@ class ProductoController {
   }
 
   static async traerTodosPrecioAsc(req, res) {
-    const {page = 0,size = 10} = req.query;
+    const { page = 0, size = 10 } = req.query;
     let options = {
-      limit : +size,
-      offset : (+page) * (+size),
-      where: {disponible: 1},
+      limit: +size,
+      offset: (+page) * (+size),
+      where: { disponible: 1 },
       order: [['precio', 'ASC'], ['id', 'ASC']],
     }
     const { count, rows } = await ProductoModel.findAndCountAll(options);
@@ -90,11 +90,11 @@ class ProductoController {
 
   }
   static async traerTodosPrecioDesc(req, res) {
-    const {page = 0,size = 10} = req.query;
+    const { page = 0, size = 10 } = req.query;
     let options = {
-      limit : +size,
-      offset : (+page) * (+size),
-      where: {disponible: 1},
+      limit: +size,
+      offset: (+page) * (+size),
+      where: { disponible: 1 },
       order: [['precio', 'DESC']]
     }
     const { count, rows } = await ProductoModel.findAndCountAll(options);
@@ -107,11 +107,11 @@ class ProductoController {
   }
 
   static async traerTodosItems(req, res) {
-    const {page = 0,size = 10} = req.query;
+    const { page = 0, size = 10 } = req.query;
     let options = {
-      limit : +size,
-      offset : (+page) * (+size),
-      where: {disponible: 1,tipo:0},
+      limit: +size,
+      offset: (+page) * (+size),
+      where: { disponible: 1, tipo: 0 },
       order: [['precio', 'DESC']]
     }
     const { count, rows } = await ProductoModel.findAndCountAll(options);
@@ -123,11 +123,11 @@ class ProductoController {
 
   }
   static async traerTodosSkins(req, res) {
-    const {page = 0,size = 10} = req.query;
+    const { page = 0, size = 10 } = req.query;
     let options = {
-      limit : +size,
-      offset : (+page) * (+size),
-      where: {disponible: 1,tipo:1},
+      limit: +size,
+      offset: (+page) * (+size),
+      where: { disponible: 1, tipo: 1 },
       order: [['precio', 'DESC']]
     }
     const { count, rows } = await ProductoModel.findAndCountAll(options);
@@ -156,12 +156,27 @@ class ProductoController {
    */
   static async modificar(req, res) {
     const id = req.params.id;
-    const { nombre, img, precio, cantidad,disponible } = req.body;
-    const resultado = await ProductoModel.update(
-      { nombre: nombre, img: img, precio: precio, cantidad: cantidad,disponible:disponible },
-      { where: { id: id } }
-    );
-    res.send(resultado);
+    const { nombre, precio, cantidad, tipo } = req.body;
+
+    try {
+      const updateData = {
+        nombre,
+        precio,
+        cantidad,
+        tipo: tipo === "1", // convertir a booleano
+      };
+
+      if (req.file) {
+        updateData.img = "images/" + req.file.filename;
+      }
+
+      await ProductoModel.update(updateData, { where: { id } });
+
+      res.redirect('/admin/dashboard');
+    } catch (error) {
+      console.error("Error al editar producto:", error);
+      res.status(500).send("Error interno al editar el producto");
+    }
   }
 
 

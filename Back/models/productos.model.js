@@ -26,10 +26,10 @@ const Producto = sequelize.define("productos", {
     allowNull: false,
     defaultValue: true
   },
-  tipo:{
-    type:DataTypes.BOOLEAN,
-    allowNull:false,
-    defaultValue:true
+  tipo: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: true
   }
 
 });
