@@ -46,20 +46,22 @@ document.addEventListener("DOMContentLoaded", () => {
         tbody.appendChild(tr);
 
         const td = document.createElement("td");
-        td.textContent = titulo;
+       // td.textContent = titulo;
         td.className = "tdNombre";
         tr.appendChild(td);
 
+        const pe = document.createElement("p");
+        pe.textContent = titulo;
         const img = document.createElement("img");
         const nombreArchivo = imagen.split('/').pop();
         img.src = `http://localhost:3000/images/${nombreArchivo}`;
         img.alt = `Imagen de ${titulo}`;
         img.className = "ball";
         td.append(img);
+        td.append(pe);
 
         const td3 = document.createElement("td");
         td3.className = "tdTotal";
-        td3.style = "width:50px;text-align:center;";
 
         const subtotalText = document.createTextNode(subtotal);
         td3.appendChild(subtotalText);
@@ -74,23 +76,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const td4 = document.createElement("td");
         td4.className = "tdCantidad";
-        td4.style = "width:10px;text-align:center;";
 
         const p = document.createElement("p");
         p.textContent = cantidad;
-        p.style = "float:left;";
-        td4.appendChild(p);
+       // td4.appendChild(p);
 
         const btnRestar = document.createElement("button");
         btnRestar.textContent = "-";
         btnRestar.className = "btn";
-        btnRestar.style = "background:#ea7320;color:white;padding:20px 35px;margin-right:10px;";
+        btnRestar.style = "background:#ea7320;color:white";
         td4.appendChild(btnRestar);
+
+        td4.appendChild(p);
+
 
         const btnSumar = document.createElement("button");
         btnSumar.textContent = "+";
         btnSumar.className = "btn btn-contador btn-plus";
-        btnSumar.style = "background:#ea7320;color:white;padding:20px 35px;";
+        btnSumar.style = "background:#ea7320;color:white";
         td4.appendChild(btnSumar);
 
         tr.appendChild(td4);
@@ -98,7 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const td2 = document.createElement("td");
         td2.textContent = precio;
         td2.className = "tdPrecio";
-        td2.style = "width:50px;";
         tr.appendChild(td2);
 
         const coinImg2 = document.createElement("img");

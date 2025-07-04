@@ -155,14 +155,7 @@ html {
   float: left;
 }
 
-.tdNombre {
-  text-align: center;
-}
 
-table td {
-  width: 150px;
-  font-size: 28px;
-}
 
 .btn-terminarCompra {
   grid-row: 6;
@@ -199,3 +192,86 @@ table td {
 #boton-logo:hover #logo {
   transform: scale(1.05);
 }
+
+
+
+#table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Segoe UI', sans-serif;
+  margin-top: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+#table thead {
+  background-color: #ea7320;
+  color: white;
+}
+
+#table th, #table td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+
+#table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+#table tbody tr:hover {
+  background-color: #ffe5d0;
+}
+
+
+#table img.ball {
+  width: 40px;
+  height: 40px;
+  margin-left: 8px;
+  vertical-align: middle;
+  border-radius: 10px;
+}
+
+.icono-moneda {
+  width: 20px;
+  height: 20px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+
+.btn {
+  border: none;
+  margin: 0 5px;
+  cursor: pointer;
+  font-size: 18px;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #d45f1b !important;
+}
+
+.btn-plus {
+  margin-left: 8px;
+}
+
+.tdNombre {
+  display: block;
+  margin-top: 10px;
+}
+
+
+.tdCantidad p {
+  display: inline-block;
+  margin: 0 10px;
+  font-weight: bold;
+}
+
+.tdTotal {
+  font-weight: bold;
+}
+
+
